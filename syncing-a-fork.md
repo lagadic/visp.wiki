@@ -26,3 +26,22 @@ We recap hereafter the instructions:
     ```
     $ git checkout master
     ```
+5. Merge the changes from `upstream/master` into your local `master` branch. This brings your fork's `master` branch into sync with the upstream repository, without losing your local changes.
+
+    ```
+    $ git merge upstream/master
+    Updating 67afb0d..fc31b59
+    Fast-forward
+     modules/core/include/visp3/core/vpHistogram.h    |  52 ++++++++++---
+     modules/core/include/visp3/core/vpImage.h        |  48 ++++++++++++
+     modules/core/include/visp3/core/vpMath.h         | 144 +++++++++++++++++++++++++++++++++++-
+     modules/core/src/tools/histogram/vpHistogram.cpp |  81 ++++++++++++++++++--
+     modules/core/test/math/testMath.cpp              | 288 +++++++++++++++++++++++++++++++++++++++++++++++-
+     5 files changed, 591 insertions(+), 22 deletions(-)
+    ```
+
+6. To update your fork on GitHub, you must push your changes.
+
+    ```
+    $ git push
+    ```
