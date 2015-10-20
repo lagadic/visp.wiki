@@ -1,8 +1,34 @@
 # Syncing a fork
 
-How to sync a fork of a repository to keep it up-to-date with the upstream repository is explained [here](https://help.github.com/articles/syncing-a-fork/). 
+How to sync a fork of a repository to keep it up-to-date with the upstream repository is explained [here](https://help.github.com/articles/syncing-a-fork/). We recap hereafter the instructions.
 
-We recap hereafter the instructions:
+## Configuring a remote for a fork
+
+To [sync changes you make in a fork](# Syncing a fork of ViSP) with the original repository, you must first configure a remote that points to the upstream repository in Git. 
+
+1. Open Terminal (for Mac and Linux users) or the command prompt (for Windows users).
+
+2. List the current configured remote repository for your fork.
+
+    ```
+    $ git remote -v
+    origin	https://github.com/YOUR_USERNAME/visp.git (fetch)
+    origin	https://github.com/YOUR_USERNAME/visp.git (push)
+    ```
+3. Specify a new remote upstream repository that will be synced with the fork.
+
+    ```
+    $ git remote add upstream https://github.com/lagadic/visp.git
+    ```
+4. Verify the new upstream repository you've specified for your fork.
+
+    ```
+    $ git remote -v
+    origin	https://github.com/YOUR_USERNAME/visp.git (fetch)
+    origin	https://github.com/YOUR_USERNAME/visp.git (push)
+    upstream	https://github.com/lagadic/visp.git (fetch)
+    upstream	https://github.com/lagadic/visp.git (push)
+    ```
 
 ## Syncing a fork of ViSP
 
