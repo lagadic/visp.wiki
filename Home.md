@@ -14,7 +14,9 @@ ViSP standing for Visual Servoing Platform is a modular cross platform library t
 - [Setting up Git](https://help.github.com/articles/set-up-git)
 - Getting ViSP source code
 
-    `git clone https://github.com/lagadic/visp.git`
+    ```
+    git clone https://github.com/lagadic/visp.git
+    ```
 
 - Forking ViSP repository
     Forking ViSP repository is a simple two-step process. 
