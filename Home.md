@@ -21,6 +21,6 @@ ViSP standing for Visual Servoing Platform is a modular cross platform library t
     1. On GitHub, navigate to the [visp](https://github.com/lagadic/visp) repository.
     2. In the top-right corner of the page, click **Fork**. 
 
-- Syncing a fork
+- [Syncing a fork](syncing-a-fork)
 - How to pull request
 
