@@ -65,3 +65,40 @@ int main()
 ```
 It becomes clear that to build this example we need ViSP 3.0.0 _core_, _blob_ and _mbt_ modules.
 
+## CMake layout
+
+The classical way to build a project that uses ViSP is to write a CMakeLists.txt file. Here after we give an example
+that works with ViSP 2.x as well as with 3.0.0 to build a file named _test.cpp_.
+
+```
+project(transition)
+cmake_minimum_required(VERSION 2.8)
+find_package(VISP REQUIRED)
+include_directories(${VISP_INCLUDE_DIRS})
+add_executable(test test.cpp)
+target_link_libraries(test ${VISP_LIBRARIES})
+```
+
+With ViSP 3.0.0, you can specify which are the modules that are required:
+
+```
+find_package(VISP REQUIRED <module1> <module2> ...)
+```
+
+For example, if you know that your project needs only some specific modules (let say _core_, _blob_ and _mbt_) you can modify the CMakeLists.txt file:
+
+```
+find_package(VISP REQUIRED core blob mbt)
+```
+With ViSP 3.0.0 we provide also a CMake macro named _visp_add_target()_ that allows to synthetise _include_directories()_,
+_add_executable()_ and _target_link_libraries_ directives:
+```
+visp_add_target(<source.cpp>)
+```
+Thus the previous CMakeLists.txt file could be rewritten to a minimalist version like:
+```
+project(transition)
+cmake_minimum_required(VERSION 2.8)
+find_package(VISP REQUIRED core blob mbt)
+visp_add_target(test.cpp)
+```
