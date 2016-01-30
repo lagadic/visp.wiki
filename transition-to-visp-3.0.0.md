@@ -4,6 +4,8 @@ This document is intended to software developers who want to migrate their code 
 
 ViSP 3.0.0 introduced a new modular software architecture where ViSP capabilities are grouped in several modules (_core_, _io_, _gui_, _vision_…). As a result, the user will find several shared or static libraries, one for each module (_libvisp_core_, _libvisp_io_, _libvisp_gui_, _libvisp_vision_…) compared to ViSP 2.x where all algorithms were grouped in the same library (_libvisp_).
 
+ViSP 3.0.0 was designed to be compatible with previous work done with ViSP 2.x. This means that a project build with ViSP 2.x should build against ViSP 3.0.0 without trouble. This is the theory! Since 3.0.0 released we indentify some issues with compat against ViSP 2.10.0. We provide some work arround hints in this document. 
+
 Next we describe most notable changes and provide details and examples of transition actions.
 
 ## ViSP repository migrates to GitHub
