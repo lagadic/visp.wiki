@@ -47,7 +47,7 @@ int main()
   vpMbEdgeTracker mbt;
 }
 ```
-Now it is possible to modify the headers to better identify the modules they belong:
+Now it is possible to modify the headers to better identify ViSP 3.0.0 modules they belong:
 
 ```
 #include <visp3/core/vpColVector.h>
