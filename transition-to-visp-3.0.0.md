@@ -31,5 +31,37 @@ In 2.x all headers were located in _visp_ subfolder (_visp/vpMatrix.h_).
 
 In 3.0.0 all the headers corresponding to a given module are located in _visp3_ folder (_visp3/core/vpMatrix.h_). For compatibility reasons, these headers are also available in _visp_ folder (_visp/vpMatrix.h_) as for the previous release.
 
+The following sample code builds with ViSP 2.x as well with 3.0.0 without any changes:
 
+```
+#include <visp/vpColVector.h>
+#include <visp/vpHomogeneousMatrix.h>
+#include <visp/vpDot2.h>
+#include <visp/vpMbEdgeTracker.h>
+
+int main()
+{
+  vpColVector v(6);
+  vpHomogeneousMatrix cMo;
+  vpDot2 blob;
+  vpMbEdgeTracker mbt;
+}
+```
+Now it is possible to modify the headers to better identify the modules they belong:
+
+```
+#include <visp3/core/vpColVector.h>
+#include <visp3/core/vpHomogeneousMatrix.h>
+#include <visp3/blob/vpDot2.h>
+#include <visp3/mbt/vpMbEdgeTracker.h>
+
+int main()
+{
+  vpColVector v(6);
+  vpHomogeneousMatrix cMo;
+  vpDot2 blob;
+  vpMbEdgeTracker mbt;
+}
+```
+It becomes clear that to build this example we need ViSP 3.0.0 _core_, _blob_ and _mbt_ modules.
 
