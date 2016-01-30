@@ -104,3 +104,17 @@ cmake_minimum_required(VERSION 2.8)
 find_package(VISP REQUIRED core blob mbt)
 visp_add_target(test.cpp)
 ```
+
+# Known hints to migrate form ViSP 2.10.0 to ViSP 3.0.0
+
+Even if our goal was to keep compat between 2.x and 3.0.0, we discover some functionalities that wer possible with ViSP 2.10.0 that are now brocken with ViSP 3.0.0.
+
+## Cannot add a vpTranslationVector to a column vector
+
+The following was possible with ViSP 2.10.0
+```
+    vpTranslationVector center;
+    vpColVector axis(3);
+    vpColVector point;
+    point = center + axis;
+```
