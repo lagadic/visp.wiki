@@ -105,13 +105,45 @@ find_package(VISP REQUIRED core blob mbt)
 visp_add_target(test.cpp)
 ```
 
-# Known hints to migrate form ViSP 2.10.0 to ViSP 3.0.0
+# Known hints to migrate to ViSP 3.0.0
 
-Even if our goal was to keep compat between 2.x and 3.0.0, we discover some functionalities that wer possible with ViSP 2.10.0 that are now brocken with ViSP 3.0.0.
+Even if our goal was to keep compat between 2.x and 3.0.0, we discover some functionalities that were possible with ViSP 2.x that are now brocken with ViSP 3.0.0.
+
+## Cannot update column vectors using vpColVector::insert()
+
+Let us consider the case where we have two 3-dimension vectors F (force) and T (torque) that we want to stack in a FT (force/torque) 6-dimension vector.
+The following was possible with ViSP 2.9.0. 
+
+```
+#include <visp/vpColVector.h>
+
+int main()
+{
+  vpColVector FT(6);
+  vpColVector F(3);
+  vpColVector T(3);
+  FT.insert(F, 0, 0);
+  FT.insert(T, 3, 0);
+}
+```
+With ViSP 3.0.0 (but also with ViSP 2.10.0) if we build the previous example we get the following error:
+
+```
+/Users/fspindle/soft/test/compat-visp-3/test-issue1.cpp:9:5: error: too many arguments to function call, expected 2, have 3; did you mean 'vpMatrix::insert'?
+  FT.insert(F, 0, 0);
+```
+
+To be compatible with more recent ViSP versions, the code should be modified like:
+```
+  FT.insert(0, F);
+  FT.insert(3, T);
+```
 
 ## Cannot add a vpTranslationVector to a column vector
 
-The following was possible with ViSP 2.10.0
+
+
+The following was possible with ViSP 2.9.0
 ```
     vpTranslationVector center;
     vpColVector axis(3);
