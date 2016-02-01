@@ -126,6 +126,25 @@ To be compatible with more recent ViSP versions, the code should be modified lik
   FT.insert(0, F);
   FT.insert(3, T);
 ```
+### vpMatrix::column() marked as deprecated
+
+The following function vpMatrix::column() marked as deprecated in ViSP 2.10.0 was removed in ViSP 3.x.
+For example, with ViSP 2.x you could make the cross product of the two first columns of a 3-by-3 matrix with the following code:
+```
+#include <visp/vpColVector.h>
+
+int main()
+{
+  vpColVector crossprod;
+  vpMatrix A(3, 3);
+  crossprod = vpColVector::crossProd(A.column(1), A.column(2));
+}
+```
+Now with ViSP 3.0.0, you should call vpMatrix::getCol() taking a particular attention to the column indices:
+```
+  crossprod = vpColVector::crossProd(A.getCol(0), A.getCol(1));
+
+```
 
 ### Cannot add a translation vector to a column vector without cast
 
