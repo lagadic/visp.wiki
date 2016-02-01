@@ -146,6 +146,26 @@ Now with ViSP 3.0.0, you should call vpMatrix::getCol() taking a particular atte
 
 ```
 
+### vpMatrix::stackMatrices() marked as deprecated
+
+Until ViSP 3.0.0 you could stack lines to a matrix using the following code:
+```
+#include <visp/vpColVector.h>
+#include <visp/vpMatrix.h>
+
+int main()
+{
+  vpMatrix J;
+  vpColVector L1(6);
+  vpColVector L2(6);
+  J = vpMatrix::stackMatrices(L1.t(), L2.t());
+```
+Since ViSP 3.0.0, vpMatrix::stackMatrices() is marked as deprecated. You should rather use vpMatrix::stack():
+
+```
+  J = vpMatrix::stack(L1.t(), L2.t());
+```
+
 ### Cannot add a translation vector to a column vector without cast
 
 The following code shows how a vpTranslationVector could be added to a vpColVector:
