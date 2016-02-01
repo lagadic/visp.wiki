@@ -92,18 +92,6 @@ For example, if you know that your project needs only some specific modules (let
 ```
 find_package(VISP REQUIRED core blob mbt)
 ```
-With ViSP 3.0.0 we provide also a CMake macro named _visp_add_target()_ that allows to synthetise _include_directories()_,
-_add_executable()_ and _target_link_libraries_ directives:
-```
-visp_add_target(<source.cpp>)
-```
-Thus the previous CMakeLists.txt file could be rewritten to a minimalist version like:
-```
-project(transition)
-cmake_minimum_required(VERSION 2.8)
-find_package(VISP REQUIRED core blob mbt)
-visp_add_target(test.cpp)
-```
 
 # Known hints to migrate to ViSP 3.0.0
 
