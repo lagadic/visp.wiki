@@ -8,11 +8,11 @@ ViSP 3.0.0 was designed to be compatible with previous work done with ViSP 2.x. 
 
 Next we describe most notable changes and provide details and examples of transition actions.
 
-## ViSP repository migrates to GitHub
+### ViSP repository migrates to GitHub
 
 Source code migrates from InriaForge http://gforge.inria.fr/projects/visp/ to GitHub https://github.com/lagadic/visp.
 
-## ViSP contrib repository
+### ViSP contrib repository
 
 We initiate _visp_contrib_ a GitHub repository https://github.com/lagadic/visp_contrib intended for development of “extra” modules that are contribution from the community, or that do not have stable API, that are not well-tested or that cannot be added to ViSP due to licensing. The scheme adopted in _visp_contrib_ could be replicated by users who want to develop additional modules based on ViSP. 
 
@@ -27,7 +27,7 @@ You can build ViSP, so it will include the modules from _visp_contrib_ repositor
     $ make -j4
 
 
-## Headers layout
+### Headers layout
 
 In 2.x all headers were located in _visp_ subfolder (_visp/vpMatrix.h_). 
 
@@ -67,7 +67,7 @@ int main()
 ```
 It becomes clear that to build this example we need ViSP 3.0.0 _core_, _blob_ and _mbt_ modules.
 
-## CMake layout
+### CMake layout
 
 The classical way to build a project that uses ViSP is to write a CMakeLists.txt file. Here after we give an example
 that works with ViSP 2.x as well as with 3.0.0 to build a file named _test.cpp_.
@@ -109,7 +109,7 @@ visp_add_target(test.cpp)
 
 Even if our goal was to keep compat between 2.x and 3.0.0, we discover some functionalities that were possible with ViSP 2.x that are now brocken with ViSP 3.0.0.
 
-## Cannot update column vectors using vpColVector::insert()
+### Cannot update column vectors using vpColVector::insert()
 
 Let us consider the case where we have two 3-dimension vectors F (force) and T (torque) that we want to stack in a FT (force/torque) 6-dimension vector.
 The following was possible with ViSP 2.9.0. 
@@ -129,7 +129,7 @@ int main()
 With ViSP 3.0.0 (but also with ViSP 2.10.0) if we build the previous example we get the following error:
 
 ```
-/Users/fspindle/soft/test/compat-visp-3/test-issue1.cpp:9:5: error: too many arguments to function call, expected 2, have 3; did you mean 'vpMatrix::insert'?
+test-issue1.cpp:9:5: error: too many arguments to function call, expected 2, have 3; did you mean 'vpMatrix::insert'?
   FT.insert(F, 0, 0);
 ```
 
@@ -139,14 +139,23 @@ To be compatible with more recent ViSP versions, the code should be modified lik
   FT.insert(3, T);
 ```
 
-## Cannot add a vpTranslationVector to a column vector
+### Cannot add a translation vector to a column vector without cast
 
-
-
-The following was possible with ViSP 2.9.0
+The following code shows how a vpTranslationVector could be added to a vpColVector:
 ```
-    vpTranslationVector center;
-    vpColVector axis(3);
-    vpColVector point;
-    point = center + axis;
+#include <visp/vpTranslationVector.h>
+
+int main()
+{
+  vpTranslationVector center;
+  vpColVector axis(3);
+  vpColVector point;
+  double distance;
+
+  point = (vpColVector)center + distance*axis;
+}
+```
+In ViSP 3.0.1 (the version under development) we add the missing vpTranslationVector::operator+() that allows to remove the cast
+```
+  point = center + distance*axis;
 ```
