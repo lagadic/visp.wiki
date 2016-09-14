@@ -4,23 +4,10 @@
 
 - Each class has its own header and implementation file
 - A template class has only a header file
+- The file name should match the class name 
 - C++ interface headers have `.h` extension
 - Implementation files have `.cpp` extension
-
-## Naming conventions
-
-- Class names start with a vp prefix, then each name star with a uppercase letter. Underscores are not allowed; ie `vpMyNewClass`
-- Macros and enumeration constants are written with all capital letters. Words are separated by underscore.
-- All external functions and classes must use `VISP_EXPORT`, otherwise there will be linking errors on Windows. 
-- Member or static functions start with a lowercase, then next words with an uppercase; ie `vpMyNewClass::myNewMethod()`. 
-
-## Documentation
-
-The documentation is written in [doxygen](www.doxygen.org) style. Use the existing documentation as example. Normally, each function/method description includes:
-
-- a short description
-- all the parameters explained; e.g. specify, which image types are accepted, what would be the recommended values for the parameter and how they affect the algorithm etc.
-- the full description with short use samples, references to papers, formulas, etc
+- As an example, if the class is named `vpMyNewClass`, the header file name should be `vpMyNewClass.h` and the implementation file `vpMyNewClass.cpp`
 
 ## File structure
 
@@ -32,6 +19,7 @@ Other rules for both header and implementation files include:
 - No tabulation should be used. Set your editor to use spaces instead.
 - Only English text is allowed. Do not put comments or string literals in other languages.
 - Indentation is 2 spaces.
+- Each file should end with an empty line to avoid a compiler warning
 - Header files must use guarding macros, protecting the files from repeated inclusion: 
 ```
 #ifndef __vpMyNewClass_h_
@@ -40,6 +28,21 @@ Other rules for both header and implementation files include:
 #endif
 
 ```
+
+## Naming conventions
+
+- Class names start with a `vp` prefix, then each name starts with an uppercase letter. Underscores are not allowed; ie `vpMyNewClass`
+- Macros and enumeration constants are written with all capital letters. Words are separated by underscore.
+- All external functions and classes must use `VISP_EXPORT`, otherwise there will be linking errors on Windows. 
+- Member or static functions start with a lowercase, then next words with an uppercase; ie `vpMyNewClass::myNewMethod()`. 
+
+## Documentation
+
+The documentation is written in [doxygen](www.doxygen.org) style. Use the existing documentation as example. Normally, each function/method description includes:
+
+- a short description
+- all the parameters explained; e.g. specify, which image types are accepted, what would be the recommended values for the parameter and how they affect the algorithm etc.
+- the full description with short use samples, references to papers, formulas, etc
 
 ## Code layout
 
