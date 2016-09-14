@@ -28,5 +28,8 @@ ViSP standing for Visual Servoing Platform is a modular cross platform library t
 - [Transition to ViSP 3.0.0](transition-to-visp-3.0.0)
 
 - [Syncing a fork](syncing-a-fork)
-- How to pull request
+
+## Contributing
+
+- [Coding style guideline](coding-style-guideline)
 
