@@ -72,3 +72,13 @@ Currently used in ViSP and recommended formatting style looks as follows:
     }
   }
 ```
+The following bracket style is also allowed:
+```
+  for (unsigned int i=0 ; i < I.getHeight(); i++)
+  {
+    for (unsigned int j=0 ; j < I.getWidth(); j++) 
+    {
+      ...
+    }
+  }
+```
