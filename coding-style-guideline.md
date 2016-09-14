@@ -53,7 +53,7 @@ Currently used in ViSP and recommended formatting style looks as follows:
 
 ```
   if (B <= A) {
-    throw (vpImageException(vpImageException::incorrectInitializationError, "Bad gray levels")) ;
+    throw (vpException(vpException::badValue, "Bad gray levels with %d <= %A", B, A)) ;
   }
   unsigned char v;
 
