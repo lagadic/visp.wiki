@@ -19,11 +19,14 @@ Other rules for both header and implementation files include:
 - No tabulation should be used. Set your editor to use spaces instead.
 - Only English text is allowed. Do not put comments or string literals in other languages.
 - Indentation is 2 spaces.
-- Each file should end with an empty line to avoid a compiler warning
+- Each file (`.h` or `.cpp`) should end with an empty line to avoid a compiler warning
+- Each header should include `visp3/core/vpConfig.h` before other ViSP headers.
 - Header files must use guarding macros, protecting the files from repeated inclusion: 
 ```
 #ifndef __vpMyNewClass_h_
 #define __vpMyNewClass_h_
+
+#include <visp3/core/vpConfig.h>
 ...
 #endif
 
