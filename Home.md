@@ -36,4 +36,5 @@ ViSP standing for Visual Servoing Platform is a modular cross platform library t
 ## Contribution
 
 - [ViSP for Romeo](visp-for-romeo)
+- [ViSPnaoqi for Romeo](vispnaoqi-for-romeo)
 
