@@ -22,15 +22,15 @@ Other rules for both header and implementation files include:
 - Each file (`.h` or `.cpp`) should end with an empty line to avoid a compiler warning
 - Each header should include `visp3/core/vpConfig.h` before other ViSP headers.
 - Header files must use guarding macros, protecting the files from repeated inclusion: 
-```
-#ifndef __vpMyNewClass_h_
-#define __vpMyNewClass_h_
 
-#include <visp3/core/vpConfig.h>
-...
-#endif
+        #ifndef __vpMyNewClass_h_
+        #define __vpMyNewClass_h_
 
-```
+        #include <visp3/core/vpConfig.h>
+        ...
+        #endif
+        
+
 
 ## Naming conventions
 
@@ -39,6 +39,19 @@ Other rules for both header and implementation files include:
 - All external functions and classes must use `VISP_EXPORT`, otherwise there will be linking errors on Windows. 
 - Member or static functions start with a lowercase, then next words with an uppercase; ie `vpMyNewClass::myNewMethod()`. 
 
+## Class implementation conventions
+
+- A class should have a default constructor, a virtual destructor and a copy operator. The header file `vpMyNewClass.h` should contain at least the following:
+
+        class VISP_EXPORT vpMyNewClass
+        {
+        public:
+          vpMyNewClass();                                       // Default constructor
+          virtual ~vpMyNewClass();                              // Virtual destructor
+          const vpMyNewClass& operator=(const vpMyNewClass &v); // Copy operator
+          ...
+        };
+
 ## Documentation
 
 The documentation is written in [doxygen](www.doxygen.org) style. Use the existing documentation as example. Normally, each function/method description includes:
@@ -46,6 +59,26 @@ The documentation is written in [doxygen](www.doxygen.org) style. Use the existi
 - a short description
 - all the parameters explained; e.g. specify, which image types are accepted, what would be the recommended values for the parameter and how they affect the algorithm etc.
 - the full description with short use samples, references to papers, formulas, etc
+
+In order to avoid warnings when building with Xcode for iOS, the following style should be adopted for
+- Parameter description: use doxygen `\param` special command to describe only one parameter: 
+
+        /*!
+          \param x : Coordinates of a point along x-axis.
+          \param y : Coordinates of a point along y-axis.
+         */
+        void myClass::myMethod(double x, double y)
+
+    **The following is not allowed**:
+
+        /*!
+          \param x,y : Coordinates of a point.
+         */
+        void myClass::myMethod(double x, double y)
+
+- Putting documentation after members: use doxygen `///<` special character instead of `//!<`
+
+        int var; ///< Value used to... 
 
 ## Code layout
 
