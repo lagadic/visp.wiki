@@ -51,7 +51,7 @@ We suggest you add comments before and after the modification with a title, to q
 * Hit the generate button and leave cmake-gui
 * In the terminal, go to your build directory `cd /path_to_visp/visp/build-atom2.3` and do a `make -j8` (or more if your computer allows it)
 
-# Setting the library in the robot
+# Setting the libraries in the robot
 
 * Copy all the visp libraries contained in the folder build-atom2.3/lib into the robot. As you'll need to be root on the robot, you will first copy the libraries on the home of Romeo `scp libvisp_* nao@198.18.0.1:/home/nao`
 * Log into the robot `ssh nao@198.18.0.1` and make yourself root `su -` password on Romeo robot is "root"
