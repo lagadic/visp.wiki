@@ -2,7 +2,7 @@
 
 This page summarize the procedure to crosscompile ViSP for the robot Romeo from SoftBank Robotics Europe on a linux machine
 
-# Prerequisites: 
+# Prerequisities: 
 
 * Installing ViSP and its dependencies:
        http://visp-doc.inria.fr/doxygen/visp-daily/tutorial-install-ubuntu.html
