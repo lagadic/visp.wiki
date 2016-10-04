@@ -1,4 +1,63 @@
 # ViSP for Romeo
 
-This page summarize the procedure to crosscompile ViSP for Romeo from SoftBank Robotics
- 
+This page summarize the procedure to crosscompile ViSP for the robot Romeo from SoftBank Robotics Europe on a linux machine
+
+# Prerequisites: 
+
+* Installing ViSP and its dependencies:
+       http://visp-doc.inria.fr/doxygen/visp-daily/tutorial-install-ubuntu.html
+
+* Required softwares:
+       Depending on your robot the version of the crosstoolchain might change.
+       `ctc-linux64-atom-2.3.1.23`
+
+
+# Modifying the ViSP directory for Cross-Compiling
+
+Only one file needs to be modified: CMakeLists.txt 
+We suggest you add comments before and after the modification with a title, to quickly be able to enable or disable the change if you need to recompile ViSP with or without the crosstoolchain.
+
+1. Below the line `vp_clear_vars(VISPModules_TARGETS)`(around line 61) the following block of code needs to be added:
+
+`#---------------------- ROMEO ADDITIONS FOR CROSS COMPILATION -------------------------
+ set(NAOCROSS ${_ROOT_DIR})
+ set(ENV{ZLIB_DIR} "${NAOCROSS}/zlib")
+ set(ENV{LIBJPEG_DIR} "${NAOCROSS}/jpeg")
+ set(ENV{LIBPNG_DIR} "${NAOCROSS}/png")
+ set(ENV{OpenCV_ROOT_DIR} "${NAOCROSS}/libnaoqi")
+ set(ENV{ZBAR_DIR} "${NAOCROSS}/zbar")
+ set(ENV{LIBUSB_1_HOME} "${NAOCROSS}/usb_1")
+ set(ENV{FFMPEG_DIR} "${NAOCROSS}/ffmpeg")
+ set(ENV{BZIP2_DIR} "${NAOCROSS}/bzip2")
+ #--------------------------------------------------------------------------------------
+`
+
+2. Replace the line `VP_OPTION(USE_OPENCV "OpenCV;MyOpenCV" QUIET "Include OpenCV support" "OpenCV_DIR;OpenCV_FOUND;OPENCV_FOUND" ON)` with the following line `VP_OPTION(USE_OPENCV OpenCV2 QUIET "Include OpenCV support" "OpenCV_DIR;OpenCV_FOUND;OPENCV_FOUND" ON)`
+
+3. Turn option X11 `OFF` on the line `VP_OPTION(USE_X11 X11 "" "Include X11 support" "" ON)`
+
+
+# Cross-Compiling ViSP
+
+* In a terminal, launch `cmake-gui`
+* On the field "Where is the source code?" add "/path_to_ViSP_directory/visp"
+* On the next field "Where to build the binaries?" add "/path_to_ViSP/visp/build-atom2.3" or any other name for your build folder (atom2.3 is the name of the crosstoolchain use for this cross-compiling)
+* Hit the configure button. 
+* Answer yes to "Would you want to create this folder?" question.
+* Select the 3rd choice: "Specify toolchain file for cross-compiling" 
+* Navigate to the `ctc-linux64-atom-2.3.1.23` folder and select the `toolchain-atom.cmake`
+* End selection
+* Hit the configure button a second time
+* Hit the generate button and leave cmake-gui
+* In the terminal, go to your build directory `cd /path_to_visp/visp/build-atom2.3` and do a `make -j8` (or more if your computer allows it)
+
+# Setting the library in the robot
+
+* Copy all the visp libraries contained in the folder build-atom2.3/lib into the robot. As you'll need to be root on the robot, you will first copy the libraries on the home of Romeo `scp libvisp_* nao@198.18.0.1:/home/nao`
+* Log into the robot `ssh nao@198.18.0.1` and make yourself root `su -` password on Romeo robot is "root"
+* Copy the visp libraries into /usr/lib `mv libvisp_* /usr/lib`
+* Restart naoqi
+
+Visp libraries are now running on Romeo.
+
+# Testing visp on Romeo with the example "poseEstimationFromPoints
