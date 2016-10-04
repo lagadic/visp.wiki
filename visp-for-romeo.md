@@ -60,4 +60,4 @@ We suggest you add comments before and after the modification with a title, to q
 
 Visp libraries are now running on Romeo.
 
-# Testing visp on Romeo with the example "poseEstimationFromPoints
+# Testing visp on Romeo with the example "poseEstimationFromPoints"
