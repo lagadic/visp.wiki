@@ -8,18 +8,20 @@ This page summarize the procedure to crosscompile ViSP for the robot Romeo from 
        http://visp-doc.inria.fr/doxygen/visp-daily/tutorial-install-ubuntu.html
 
 * Required softwares:
-       Depending on your robot the version of the crosstoolchain might change.
+       Depending on the robot the version of the crosstoolchain might change.
        `ctc-linux64-atom-2.3.1.23`
 
 
 # Modifying the ViSP directory for Cross-Compiling
 
-Only one file needs to be modified: CMakeLists.txt 
-We suggest you add comments before and after the modification with a title, to quickly be able to enable or disable the change if you need to recompile ViSP with or without the crosstoolchain.
+Only one file needs to be modified: `CMakeLists.txt`
 
-1. Below the line `vp_clear_vars(VISPModules_TARGETS)`(around line 61) the following block of code needs to be added:
+_Suggestion: Add comments before and after the modification with a title, to quickly be able to enable or disable the change if ViSP needs to be recompiled with or without the crosstoolchain._
 
-`#---------------------- ROMEO ADDITIONS FOR CROSS COMPILATION -------------------------
+
+1. Add the following block below the line `vp_clear_vars(VISPModules_TARGETS)` :
+
+`#---------------------- ROMEO ADDITIONS FOR CROSS COMPILING -------------------------
  set(NAOCROSS ${_ROOT_DIR})
  set(ENV{ZLIB_DIR} "${NAOCROSS}/zlib")
  set(ENV{LIBJPEG_DIR} "${NAOCROSS}/jpeg")
