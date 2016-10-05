@@ -76,6 +76,7 @@ Visp libraries are now running on Romeo.
 
 # Testing visp on Romeo with the example "poseEstimationFromPoints"
 * Preparing the code
+
 1. Get the example code here:
    http://visp-doc.inria.fr/doxygen/visp-daily/tutorial-pose-estimation.html
 2. You'll get the following files:
