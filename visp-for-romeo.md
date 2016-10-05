@@ -85,21 +85,21 @@ Visp libraries are now running on Romeo.
    * tutorial-pose-from-points-image.cpp
    * tutorial-pose-from-points-tracking.cpp
 3. In the file `tutorial-pose-from-points-image.cpp` comment out the following lines:
-   #if defined(VISP_HAVE_X11)
-       vpDisplayX d(I);
-   #elif defined(VISP_HAVE_GDI)
-       vpDisplayGDI d(I);
-   #elif defined(VISP_HAVE_OPENCV)
-       vpDisplayOpenCV d(I);
-   #endif
+   `#if defined(VISP_HAVE_X11)`
+       `vpDisplayX d(I);`
+   `#elif defined(VISP_HAVE_GDI)`
+       `vpDisplayGDI d(I);`
+   `#elif defined(VISP_HAVE_OPENCV)`
+       `vpDisplayOpenCV d(I);`
+   `#endif`
 
-   vpDisplay::display(I);
+   `vpDisplay::display(I);`
 
-   vpDisplay::displayFrame(I, cMo, cam, 0.05, vpColor::none);
+   `vpDisplay::displayFrame(I, cMo, cam, 0.05, vpColor::none);`
 
-   vpDisplay::flush(I);
+   `vpDisplay::flush(I);`
 
-   if (vpDisplay::getClick(I, false)) break;
+   `if (vpDisplay::getClick(I, false)) break;`
 
    _Basically every vpDisplay lines, since there is no graphical possibility inside the robot_
 
