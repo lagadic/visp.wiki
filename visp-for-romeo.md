@@ -84,7 +84,8 @@ Visp libraries are now running on Romeo.
    * tutorial-homography-from-points.cpp
    * tutorial-pose-from-points-image.cpp
    * tutorial-pose-from-points-tracking.cpp
-3. In the file `tutorial-pose-from-points-image.cpp` comment out the following lines:
+3. In the file `tutorial-pose-from-points-image.cpp`:
+   * Comment out the following lines:
    
    `#if defined(VISP_HAVE_X11)`
    
@@ -111,7 +112,7 @@ Visp libraries are now running on Romeo.
 
    _Basically every vpDisplay lines, since there is no graphical possibility inside the robot_
 
-4. To see the results plot in the log of the robot:
-   * Add `#include <alcommon/almodule.h>` at the beginning of the file
-   * Bellow the line computePose(point, dot, cam, init, cMo); write qiLogInfo("cMo: ") << cMo;
+   * To see the results plot in the log of the robot:
+       - Add `#include <alcommon/almodule.h>` at the beginning of the file
+       - Bellow the line computePose(point, dot, cam, init, cMo); write qiLogInfo("cMo: ") << cMo;
    
