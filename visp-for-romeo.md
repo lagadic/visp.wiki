@@ -54,7 +54,8 @@ _Suggestion: Add comments before and after the modification with a title, to qui
 
 * In a terminal, launch `cmake-gui`
 * On the field "Where is the source code?" add "/path_to_ViSP_directory/visp"
-* On the next field "Where to build the binaries?" add "/path_to_ViSP/visp/build-atom2.3" or any other name for your build folder (atom2.3 is the name of the crosstoolchain use for this cross-compiling)
+* On the next field "Where to build the binaries?" add "/path_to_ViSP/visp/build-atom2.3"
+  _atom2.3 is the name of the crosstoolchain used for cross-compiling_
 * Hit the configure button. 
 * Answer yes to "Would you want to create this folder?" question.
 * Select the 3rd choice: "Specify toolchain file for cross-compiling" 
