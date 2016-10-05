@@ -19,30 +19,29 @@ Only one file needs to be modified: `CMakeLists.txt`
 _Suggestion: Add comments before and after the modification with a title, to quickly be able to enable or disable the change if ViSP needs to be recompiled with or without the crosstoolchain._
 
 
-1. Add the following block below the line `vp_clear_vars(VISPModules_TARGETS)` :
+1. Add the following block below the line `vp_clear_vars(VISPModules_TARGETS)`:
 
-`#---------------------- ROMEO ADDITIONS FOR CROSS COMPILING -------------------------`
+   `#---------------------- ROMEO ADDITIONS FOR CROSS COMPILING -------------------------`
 
-`set(NAOCROSS ${_ROOT_DIR})`
+   `set(NAOCROSS ${_ROOT_DIR})`
 
-`set(ENV{ZLIB_DIR} "${NAOCROSS}/zlib")`
+   `set(ENV{ZLIB_DIR} "${NAOCROSS}/zlib")`
 
-`set(ENV{LIBJPEG_DIR} "${NAOCROSS}/jpeg")`
+   `set(ENV{LIBJPEG_DIR} "${NAOCROSS}/jpeg")`
 
-`set(ENV{LIBPNG_DIR} "${NAOCROSS}/png")`
+   `set(ENV{LIBPNG_DIR} "${NAOCROSS}/png")`
 
-`set(ENV{OpenCV_ROOT_DIR} "${NAOCROSS}/libnaoqi")`
+   `set(ENV{OpenCV_ROOT_DIR} "${NAOCROSS}/libnaoqi")`
 
-`set(ENV{ZBAR_DIR} "${NAOCROSS}/zbar")`
+   `set(ENV{ZBAR_DIR} "${NAOCROSS}/zbar")`
 
-`set(ENV{LIBUSB_1_HOME} "${NAOCROSS}/usb_1")`
+   `set(ENV{LIBUSB_1_HOME} "${NAOCROSS}/usb_1")`
 
-`set(ENV{FFMPEG_DIR} "${NAOCROSS}/ffmpeg")`
+   `set(ENV{FFMPEG_DIR} "${NAOCROSS}/ffmpeg")`
 
-`set(ENV{BZIP2_DIR} "${NAOCROSS}/bzip2")`
+   `set(ENV{BZIP2_DIR} "${NAOCROSS}/bzip2")`
 
-`#--------------------------------------------------------------------------------------`
-
+   `#--------------------------------------------------------------------------------------`
 2. Replace the line `VP_OPTION(USE_OPENCV "OpenCV;MyOpenCV" QUIET "Include OpenCV support" "OpenCV_DIR;OpenCV_FOUND;OPENCV_FOUND" ON)` with the following line `VP_OPTION(USE_OPENCV OpenCV2 QUIET "Include OpenCV support" "OpenCV_DIR;OpenCV_FOUND;OPENCV_FOUND" ON)`
 
 3. Turn option X11 `OFF` on the line `VP_OPTION(USE_X11 X11 "" "Include X11 support" "" ON)`
