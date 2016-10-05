@@ -67,11 +67,43 @@ _Suggestion: Add comments before and after the modification with a title, to qui
 
 # Setting the libraries in the robot
 
-* Copy all the visp libraries contained in the folder build-atom2.3/lib into the robot. As you'll need to be root on the robot, you will first copy the libraries on the home of Romeo `scp libvisp_* nao@198.18.0.1:/home/nao`
+* Copy all the visp libraries contained in the folder "build-atom2.3/lib" into the robot. As you'll need to be root on the robot, you will first copy the libraries on the home of Romeo `scp libvisp_* nao@198.18.0.1:/home/nao`
 * Log into the robot `ssh nao@198.18.0.1` and make yourself root `su -` password on Romeo robot is "root"
 * Copy the visp libraries into /usr/lib `mv libvisp_* /usr/lib`
-* Restart naoqi
+* Restart naoqi `./restart_all_naoqi.sh`
 
 Visp libraries are now running on Romeo.
 
 # Testing visp on Romeo with the example "poseEstimationFromPoints"
+
+1. Get the example code here:
+   http://visp-doc.inria.fr/doxygen/visp-daily/tutorial-pose-estimation.html
+2. You'll get the following files:
+   * CMakeLists.txt
+   * square.pgm
+   * tutorial-homography-from-points.cpp
+   * tutorial-pose-from-points-image.cpp
+   * tutorial-pose-from-points-tracking.cpp
+3. In the file `tutorial-pose-from-points-image.cpp` comment out the following lines:
+   #if defined(VISP_HAVE_X11)
+       vpDisplayX d(I);
+   #elif defined(VISP_HAVE_GDI)
+       vpDisplayGDI d(I);
+   #elif defined(VISP_HAVE_OPENCV)
+       vpDisplayOpenCV d(I);
+   #endif
+
+   vpDisplay::display(I);
+
+   vpDisplay::displayFrame(I, cMo, cam, 0.05, vpColor::none);
+
+   vpDisplay::flush(I);
+
+   if (vpDisplay::getClick(I, false)) break;
+
+   _Basically every vpDisplay lines, since there is no graphical possibility inside the robot_
+
+4. To see the results plot in the log of the robot:
+   * Add `#include <alcommon/almodule.h>` at the beginning of the file
+   * Bellow the line computePose(point, dot, cam, init, cMo); write qiLogInfo("cMo: ") << cMo;
+   
