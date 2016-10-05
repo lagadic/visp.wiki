@@ -22,9 +22,13 @@ _Suggestion: Add comments before and after the modification with a title, to qui
 1. Add the following block below the line `vp_clear_vars(VISPModules_TARGETS)` :
 
 `#---------------------- ROMEO ADDITIONS FOR CROSS COMPILING -------------------------`
+
 `set(NAOCROSS ${_ROOT_DIR})`
+
 `set(ENV{ZLIB_DIR} "${NAOCROSS}/zlib")`
+
 `set(ENV{LIBJPEG_DIR} "${NAOCROSS}/jpeg")`
+
 `set(ENV{LIBPNG_DIR} "${NAOCROSS}/png")`
 `set(ENV{OpenCV_ROOT_DIR} "${NAOCROSS}/libnaoqi")`
 `set(ENV{ZBAR_DIR} "${NAOCROSS}/zbar")`
