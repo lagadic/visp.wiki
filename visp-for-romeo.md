@@ -31,6 +31,7 @@ _Suggestion: Add comments before and after the modification with a title, to qui
 
 `set(ENV{LIBPNG_DIR} "${NAOCROSS}/png")`
 `set(ENV{OpenCV_ROOT_DIR} "${NAOCROSS}/libnaoqi")`
+
 `set(ENV{ZBAR_DIR} "${NAOCROSS}/zbar")`
 `set(ENV{LIBUSB_1_HOME} "${NAOCROSS}/usb_1")`
 `set(ENV{FFMPEG_DIR} "${NAOCROSS}/ffmpeg")`
