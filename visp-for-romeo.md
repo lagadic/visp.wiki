@@ -75,7 +75,7 @@ _Suggestion: Add comments before and after the modification with a title, to qui
 Visp libraries are now running on Romeo.
 
 # Testing visp on Romeo with the example "poseEstimationFromPoints"
-
+* Preparing the code
 1. Get the example code here:
    http://visp-doc.inria.fr/doxygen/visp-daily/tutorial-pose-estimation.html
 2. You'll get the following files:
@@ -116,3 +116,37 @@ Visp libraries are now running on Romeo.
        - Add `#include <alcommon/almodule.h>` at the beginning of the file
        - Bellow the line computePose(point, dot, cam, init, cMo); write qiLogInfo("cMo: ") << cMo;
    
+4. Replace the CMakeLists.txt file content by this new one:
+   `project(poseEstimationFromPoints)`
+
+   `cmake_minimum_required(VERSION2.8)`
+
+   `set(VISP_DIR "/path_to_visp_folder/visp/build-atom2.3")`
+
+   `find_package(VISP_REQUIRED)`
+
+   `find_package(qibuild)`
+
+   `include directories(${VISP_INCLUDE_DIRS})`
+
+   `add_executable(poseEstimationFromPoints tutorial-pose-from-points-image.cpp)`
+
+   `target_link_libraries(poseEstimationFromPoints ${VISP_LIBRARIES})`
+
+   `qi_use_lib(poseEstimationFromPoints ALCOMMON)`
+
+5. Create a file named `qiproject.xml` and fill it with:
+   `<project name="poseEstimationFromPoints">`
+
+   `  <depends buildtime="true" runtime="true" names="libnaoqi" />`
+
+   `</project>`
+
+* Cross-Compiling the example for Romeo (assuming you have already set your cross-compiling environment with qibuild):
+1. Navigate the the folder with the code and in a terminal run the command `qibuild configure -c atom2.3` _(atom2.3 here is the name of your atom-based toolchain)_
+
+2. Then run `qibuild make -c atom2.3`
+
+3. Copy the executable file "poseEstimationFromPoints" from the folder build-atom2.3 and the image square.pgm to the cogito board.
+
+4. In the robot, just run `./poseEstimationFromPoints` and it will display the results read on the image
