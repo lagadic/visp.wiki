@@ -42,7 +42,10 @@ _Suggestion: Add comments before and after the modification with a title, to qui
    `set(ENV{BZIP2_DIR} "${NAOCROSS}/bzip2")`
 
    `#--------------------------------------------------------------------------------------`
-2. Replace the line `VP_OPTION(USE_OPENCV "OpenCV;MyOpenCV" QUIET "Include OpenCV support" "OpenCV_DIR;OpenCV_FOUND;OPENCV_FOUND" ON)` with the following line `VP_OPTION(USE_OPENCV OpenCV2 QUIET "Include OpenCV support" "OpenCV_DIR;OpenCV_FOUND;OPENCV_FOUND" ON)`
+2. Replace the line:
+   `VP_OPTION(USE_OPENCV "OpenCV;MyOpenCV" QUIET "Include OpenCV support" "OpenCV_DIR;OpenCV_FOUND;OPENCV_FOUND" ON)` 
+   With the following line:
+   `VP_OPTION(USE_OPENCV OpenCV2 QUIET "Include OpenCV support" "OpenCV_DIR;OpenCV_FOUND;OPENCV_FOUND" ON)`
 
 3. Turn option X11 `OFF` on the line `VP_OPTION(USE_X11 X11 "" "Include X11 support" "" ON)`
 
