@@ -88,18 +88,19 @@ Visp libraries are now running on Romeo.
    
    `#if defined(VISP_HAVE_X11)`
    
-       `vpDisplayX d(I);`
+   `    vpDisplayX d(I);`
    
    `#elif defined(VISP_HAVE_GDI)`
    
-       `vpDisplayGDI d(I);`
+   `    vpDisplayGDI d(I);`
    
    `#elif defined(VISP_HAVE_OPENCV)`
    
-       `vpDisplayOpenCV d(I);`
+   `    vpDisplayOpenCV d(I);`
    
    `#endif`
 
+   
    `vpDisplay::display(I);`
 
    `vpDisplay::displayFrame(I, cMo, cam, 0.05, vpColor::none);`
