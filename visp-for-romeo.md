@@ -144,6 +144,7 @@ Visp libraries are now running on Romeo.
    `</project>`
 
 * Cross-Compiling the example for Romeo (assuming you have already set your cross-compiling environment with qibuild):
+
 1. Navigate the the folder with the code and in a terminal run the command `qibuild configure -c atom2.3` _(atom2.3 here is the name of your atom-based toolchain)_
 
 2. Then run `qibuild make -c atom2.3`
