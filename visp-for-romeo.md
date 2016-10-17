@@ -52,18 +52,13 @@ _Suggestion: Add comments before and after the modification with a title, to qui
 
 # Cross-Compiling ViSP
 
-* In a terminal, launch `cmake-gui`
-* On the field "Where is the source code?" add "/path_to_ViSP_directory/visp"
-* On the next field "Where to build the binaries?" add "/path_to_ViSP/visp/build-atom2.3"
-  _atom2.3 is the name of the crosstoolchain used for cross-compiling_
-* Hit the configure button. 
-* Answer yes to "Would you want to create this folder?" question.
-* Select the 3rd choice: "Specify toolchain file for cross-compiling" 
-* Navigate to the `ctc-linux64-atom-2.3.1.23` folder and select the `toolchain-atom.cmake`
-* End selection
-* Hit the configure button a second time
-* Hit the generate button and leave cmake-gui
-* In the terminal, go to your build directory `cd /path_to_visp/visp/build-atom2.3` and do a `make -j8` (or more if your computer allows it)
+* Navigate to visp folder and create a folder named `build-atom2.3`(it matches the name of the crosstoolchain)
+  `cd /path_to_visp_folder/visp`:
+  `mkdir build-atom2.3 && cd build-atom2.3`
+* Then you will need to configure your build folder:
+  `cmake -DCMAKE_TOOLCHAIN_FILE=/path_to_crosstoolchain/ctc-linux64-atom-2.3.1.23/toolchain-atom.cmake ../visp`
+* End with:
+  `make -j8` (or more if your computer allows it)
 
 # Setting the libraries in the robot
 
