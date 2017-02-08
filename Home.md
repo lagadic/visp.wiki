@@ -33,8 +33,8 @@ ViSP standing for Visual Servoing Platform is a modular cross platform library t
 
 - [Coding style guideline](coding-style-guideline)
 
-## Contribution
+## Google Summer of Code
 
-- [ViSP for Romeo](visp-for-romeo)
-- [ViSP_naoqi for Romeo](vispnaoqi-for-romeo)
+- [GSoC 2017 ViSP idea page](GSoC_2017)
+- [Google Summer of Code site for student sign up](https://developers.google.com/open-source/gsoc/)
 
