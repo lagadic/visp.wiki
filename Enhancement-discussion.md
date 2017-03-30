@@ -28,10 +28,10 @@ This comes from the behavior of [`realloc`](http://en.cppreference.com/w/c/memor
 
 > (ptr==NULL)? 1
 
-At the end, there should be no problem with this behavior.
+At the end, there should be **no problem** with this behavior.
 
 #### Dimension of `vpColVector` and `vpRowVector` whith `resize(0)`:
 * `colNum` is always equal to one with `vpColVector`, when calling `resize(0)` dimension [row,col] is [`0x1`]
 * `rowNum` is always equal to one with `vpRowVector`, when calling `resize(0)` dimension [row,col] is [`1x0`]
 
-This should not be a problem at all (there was a small [bug](https://github.com/lagadic/visp/issues/165) but can be fixed easily).
+This should **not be a problem at all** (there was a small [bug](https://github.com/lagadic/visp/issues/165) but can be fixed easily).
