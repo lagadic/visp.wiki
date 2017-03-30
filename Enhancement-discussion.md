@@ -34,7 +34,7 @@ At the end, there should be **no problem** with this behavior.
 * `colNum` is always equal to one with `vpColVector`, when calling `resize(0)` dimension [row,col] is [`0x1`]
 * `rowNum` is always equal to one with `vpRowVector`, when calling `resize(0)` dimension [row,col] is [`1x0`]
 
-The only exception is when calling the default constructor:
+The exceptions are when calling the default constructor:
 
     vpColVector null_colvector;
     std::cout << "null_colvector: " << null_colvector.getRows() << "x" << null_colvector.getCols() << std::endl;
@@ -45,5 +45,19 @@ The only exception is when calling the default constructor:
     std::cout << "null_rowvector: " << null_rowvector.getRows() << "x" << null_rowvector.getCols() << std::endl;
 
 > null_rowvector: 0x0
+
+When calling `clear()`:
+
+    vpColVector colvector(5);
+    colvector.clear();
+    std::cout << "colvector: " << colvector.getRows() << "x" << colvector.getCols() << std::endl;
+
+> colvector: 0x0
+
+    vpRowVector rowvector(5);
+    rowvector.clear();
+    std::cout << "rowvector: " << rowvector.getRows() << "x" << rowvector.getCols() << std::endl;
+
+> rowvector: 0x0
 
 This should **not be a problem in general** (there was a small [bug](https://github.com/lagadic/visp/issues/165) but can be fixed easily) but can be standardized somehow.
