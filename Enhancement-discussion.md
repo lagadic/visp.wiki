@@ -4,7 +4,7 @@ In `vpMbtMeEllipse::reSample()` there is the line
 ````
   if ((double)n<0.9*expecteddensity){
 ````
-saying that we expect 90% of the expected moving-edges that should be tracked. This threshold sounds to high. We should analyse the behavior of the tracker when this value is reduced to 50% as it was done in `vpMeEllipse` class in commit 4b1c146d1ad
+saying that we expect 90% of the expected moving-edges that should be tracked. This threshold sounds to high. We should analyse the behavior of the tracker when this value is reduced to 50% as it was done in `vpMeEllipse` class in commit https://github.com/lagadic/visp/commit/4b1c146d1ada50948d70a4b0fa7f1037d38c20f2
 
 ### vpArray2D class
 #### Behavior of `vpArray2D::resize()`
