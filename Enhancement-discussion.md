@@ -1,3 +1,11 @@
+### vpMbtMeEllipse class
+
+In `vpMbtMeEllipse::reSample()` there is the line
+````
+  if ((double)n<0.9*expecteddensity){
+````
+saying that we expect 90% of the expected moving-edges that should be tracked. This threshold sounds to high. We should analyse the behavior of the tracker when this value is reduced to 50% as it was done in `vpMeEllipse` class in commit 4b1c146d1ad
+
 ### vpArray2D class
 #### Behavior of `vpArray2D::resize()`
 The purpose of this section is just to record the behavior of `vpArray2D::resize()` in some possibly edge cases (on `gcc (Ubuntu 5.4.0-6ubuntu1~16.04.4) 5.4.0 20160609`).
