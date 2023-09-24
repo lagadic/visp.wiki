@@ -7,6 +7,8 @@ References:
 
 Some notes about compilation profiling:
 
+Install `clang`, something like `sudo apt install clang` should do the job.
+
 At the `ccmake` step, use `clang` instead of `gcc` and pass the `-ftime-trace` flag:
 - `C++ Compiler:                /usr/bin/clang++`
 - `C++ flags (Release):         -ftime-trace  -Wall -Wextra -fopenmp=libomp -pthread -std=c++17 -fvisibility=hidden -mavx -fPIC -O3 -DNDEBUG`
@@ -21,7 +23,7 @@ Now, to build ViSP with profiling info and to analyse it:
 - `./ClangBuildAnalyzer --stop <>/visp-clang-build visp-clang_build_session_analyse.txt`
 - `./ClangBuildAnalyzer --analyze visp-clang_build_session_analyse.txt`
 
-Information about compilation profiling should be print in the terminal: `Analyzing build trace from 'visp-clang_build_session_analyse.txt'...`
+Information about compilation profiling should be printed in the terminal: `Analyzing build trace from 'visp-clang_build_session_analyse.txt'...`
 
 You can also use the [See++ Compiler Profiler](https://github.com/Viladoman/SeeProfiler#see-compiler-profiler-) tool for visual profiler information:
 
