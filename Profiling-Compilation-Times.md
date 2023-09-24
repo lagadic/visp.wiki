@@ -1,7 +1,11 @@
-Some notes about compilation profiling:
+References:
 - [Profiling Compilation Times](https://opensource.adobe.com/lagrange-docs/dev/compilation-profiling/)
 - [Clang Build Analyzer](https://github.com/aras-p/ClangBuildAnalyzer)
 - [See++ Compiler Profiler](https://github.com/Viladoman/SeeProfiler)
+
+---
+
+Some notes about compilation profiling:
 
 At the `ccmake` step, use `clang` instead of `gcc` and pass the `-ftime-trace` flag:
 - `C++ Compiler:                /usr/bin/clang++`
