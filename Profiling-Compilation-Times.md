@@ -19,11 +19,11 @@ Use the [Clang Build Analyzer](https://github.com/aras-p/ClangBuildAnalyzer#clan
 
 Now, to build ViSP with profiling info and to analyse it:
 - `./ClangBuildAnalyzer --start <>/visp-clang-build`
-- `make -j`
-- `./ClangBuildAnalyzer --stop <>/visp-clang-build visp-clang_build_session_analyse.txt`
-- `./ClangBuildAnalyzer --analyze visp-clang_build_session_analyse.txt`
+- `make -j` (in the `<>/visp-clang-build` folder)
+- `./ClangBuildAnalyzer --stop <>/visp-clang-build visp-clang_build_session_analyse.bin`
+- `./ClangBuildAnalyzer --analyze visp-clang_build_session_analyse.bin`
 
-Information about compilation profiling should be printed in the terminal: `Analyzing build trace from 'visp-clang_build_session_analyse.txt'...`
+Information about compilation profiling should be printed in the terminal: `Analyzing build trace from 'visp-clang_build_session_analyse.bin'...`
 
 You can also use the [See++ Compiler Profiler](https://github.com/Viladoman/SeeProfiler#see-compiler-profiler-) tool for visual profiler information:
 
