@@ -110,7 +110,7 @@ In order to avoid warnings when building with Xcode for iOS, the following style
 - Old style cast is not allowed
   ```
   double pi = 3.1415;
-  int val = (int)pi;
+  int val = (int)pi; // Not allowed
   ```
   Use rather a more verbose C++ cast style
   ```
@@ -120,8 +120,8 @@ In order to avoid warnings when building with Xcode for iOS, the following style
 - Identifier should be shorter or equal to 31 characters
   The following examples are not allowed:
   ```
-  typedef enum { car, bus, truck } vpLargeTransportationVehiculeTypename; // Type name has 37 characters
-  void computeImageProcessingOnColorImage(const vpImage<vpRGBa> &I); // Function name has 34 characters
+  typedef enum { car, bus, truck } vpLargeTransportationVehiculeTypename; // Not allowed, type name has 37 characters
+  void computeImageProcessingOnColorImage(const vpImage<vpRGBa> &I); // Not allowed, function name has 34 characters
   ```
   Use rather something like:
   ```
@@ -132,7 +132,7 @@ In order to avoid warnings when building with Xcode for iOS, the following style
   ```
   switch(val) {
     case 1:
-      val += 1; break; // not allowed
+      val += 1; break; // Not allowed
   }
   ```
   Use rather:
