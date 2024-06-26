@@ -15,22 +15,21 @@ Every source file starts with GPL-v2 license. Use existing code to get the templ
 
 Other rules for both header and implementation files include:
 
-- Code lines should not be very long. Normally, they should be limited to 100 characters.
-- No tabulation should be used. Set your editor to use spaces instead.
+- Code lines should not be very long. Normally, they should be limited to 120 characters.
+- No tabulation should be used. Set your editor to use spaces instead. We recommend to use the provided Visual Code settings.
 - Only English text is allowed. Do not put comments or string literals in other languages.
 - Indentation is 2 spaces.
 - Each file (`.h` or `.cpp`) should end with an empty line to avoid a compiler warning
 - Each header should include `visp3/core/vpConfig.h` before other ViSP headers.
 - Header files must use guarding macros, protecting the files from repeated inclusion: 
 
-        #ifndef __vpMyNewClass_h_
-        #define __vpMyNewClass_h_
+        #ifndef VP_MY_NEW_CLASS_H
+        #define VP_MY_NEW_CLASS_H
 
         #include <visp3/core/vpConfig.h>
         ...
         #endif
-        
-
+- C++ macro should be upper-case like in the previous example
 
 ## Naming conventions
 
@@ -82,36 +81,65 @@ In order to avoid warnings when building with Xcode for iOS, the following style
 
 ## Code layout
 
-Currently used in ViSP and recommended formatting style looks as follows:
+- Currently used in ViSP and recommended formatting style looks as follows:
 
-```
+  ```
   if (B <= A) {
     throw (vpException(vpException::badValue, "Bad gray levels with %d <= %A", B, A)) ;
   }
   unsigned char v;
 
-  double factor = (double)(B_star - A_star)/(double)(B - A);
+  double factor = static_cast<double>(B_star - A_star)/static_cast<double>(B - A);
 
   for (unsigned int i=0 ; i < I.getHeight(); i++) {
     for (unsigned int j=0 ; j < I.getWidth(); j++) {
       v = I[i][j];
 
-      if (v <= A)
+      if (v <= A) {
         I[i][j] = A_star;
-      else if (v >= B)
+      }
+      else if (v >= B) {
         I[i][j] = B_star;
-      else
-        I[i][j] = (unsigned char)(A_star + factor*(v-A));
+      }
+      else {
+        I[i][j] = static_cast<unsigned char>(A_star + factor*(v-A));
+      }
     }
   }
-```
-The following bracket style is also allowed:
-```
-  for (unsigned int i=0 ; i < I.getHeight(); i++)
-  {
-    for (unsigned int j=0 ; j < I.getWidth(); j++) 
-    {
-      ...
-    }
+  ```
+- Old style cast is not allowed
+  ```
+  double pi = 3.1415;
+  int val = (int)pi;
+  ```
+  Use rather a more verbose C++ cast style
+  ```
+  double pi = 3.1415;
+  int val = static_cast<int>(pi);
+  ```
+- Identifier should be shorter or equal to 31 characters
+  The following examples are not allowed:
+  ```
+  typedef enum { car, bus, truck } vpLargeTransportationVehiculeTypename; // Type name has 37 characters
+  void computeImageProcessingOnColorImage(const vpImage<vpRGBa> &I); // Function name has 34 characters
+  ```
+  Use rather something like:
+  ```
+  typedef enum { car, bus, truck } vpLargeVehiculeType;
+  void computeImageProcessing(const vpImage<vpRGBa> &I); 
+  ```
+- Use only one statement per line
+  ```
+  switch(val) {
+    case 1:
+      val += 1; break; // not allowed
   }
-```
+  ```
+  Use rather:
+  ```
+  switch(val) {
+    case 1:
+      val += 1; 
+      break; 
+  }
+  ```
