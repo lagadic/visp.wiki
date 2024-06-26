@@ -155,7 +155,7 @@ In order to avoid warnings when building with Xcode for iOS, the following style
 
   **Not allowed**
   ```
-  void myFunction(int val1, int val2, int val3, int val4, int val5, int val6, int val7, int val8) // Not allowed
+  void myFunction(int val1, int val2, int val3, int val4, int val5, int val6, int val7, int val8) 
   {
     // do something
   }
@@ -172,6 +172,7 @@ In order to avoid warnings when building with Xcode for iOS, the following style
     int val7;
     int val8;
   };
+
   void myFunction(const myParameters &params)
   {
     // do something
