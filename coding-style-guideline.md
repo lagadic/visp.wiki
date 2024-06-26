@@ -145,3 +145,21 @@ In order to avoid warnings when building with Xcode for iOS, the following style
   }
   ```
 - A function has at least 7 parameters
+- The prefix increment/decrement form should be used
+  ```
+  void myFunc(int lim)
+  {
+    for (int i = 0; i < lim; i++) {
+      // do something
+    }
+  }
+  ```
+  Use rather:
+  ```
+  void myFunc(int lim)
+  {
+    for (int i = 0; i < lim; ++i) {
+      // do something
+    }
+  }
+  ```
