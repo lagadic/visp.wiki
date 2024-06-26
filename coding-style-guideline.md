@@ -34,7 +34,7 @@ Other rules for both header and implementation files include:
 ## Naming conventions
 
 - Class names start with a `vp` prefix, then each name starts with an uppercase letter. Underscores are not allowed; ie `vpMyNewClass`
-- Macros and enumeration constants are written with all capital letters. Words are separated by underscore.
+- Macros and enumeration constants are written with all capital letters. Words are separated by underscore. Macro should match the regular expression: `^[A-Z][A-Z0-9_]*$`
 - All external functions and classes must use `VISP_EXPORT`, otherwise there will be linking errors on Windows. 
 - Member or static functions start with a lowercase, then next words with an uppercase; ie `vpMyNewClass::myNewMethod()`. 
 
@@ -90,9 +90,10 @@ In order to avoid warnings when building with Xcode for iOS, the following style
   unsigned char v;
 
   double factor = static_cast<double>(B_star - A_star)/static_cast<double>(B - A);
-
-  for (unsigned int i=0 ; i < I.getHeight(); i++) {
-    for (unsigned int j=0 ; j < I.getWidth(); j++) {
+  const unsigned int width = I.getWidth(); 
+  const unsigned int height = I.getHeight();
+  for (unsigned int i=0 ; i < height; ++i) {
+    for (unsigned int j=0 ; j < width; ++j) {
       v = I[i][j];
 
       if (v <= A) {
@@ -102,7 +103,7 @@ In order to avoid warnings when building with Xcode for iOS, the following style
         I[i][j] = B_star;
       }
       else {
-        I[i][j] = static_cast<unsigned char>(A_star + factor*(v-A));
+        I[i][j] = static_cast<unsigned char>(A_star + (factor * (v - A)));
       }
     }
   }
@@ -143,3 +144,4 @@ In order to avoid warnings when building with Xcode for iOS, the following style
       break; 
   }
   ```
+- A function has at least 7 parameters
