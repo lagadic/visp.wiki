@@ -62,19 +62,21 @@ The documentation is written in [doxygen](www.doxygen.org) style. Use the existi
 In order to avoid warnings when building with Xcode for iOS, the following style should be adopted for
 - Parameter description: use doxygen `\param` special command to describe only one parameter: 
 
-        /*!
-          \param x : Coordinates of a point along x-axis.
-          \param y : Coordinates of a point along y-axis.
-         */
-        void myClass::myMethod(double x, double y)
-
-    **The following is not allowed**:
-
-        /*!
-          \param x,y : Coordinates of a point.
-         */
-        void myClass::myMethod(double x, double y)
-
+  **Compliant documentation**
+  ```
+  /*!
+   * \param x : Coordinates of a point along x-axis.
+   * \param y : Coordinates of a point along y-axis.
+   */
+  void myClass::myMethod(double x, double y)
+  ```
+  **The following is not allowed**:
+  ```
+  /*!
+   * \param x,y : Coordinates of a point.
+   */
+  void myClass::myMethod(double x, double y)
+  ```
 - Putting documentation after members: use doxygen `///<` special character instead of `//!<`
 
         int var; ///< Value used to... 
@@ -109,34 +111,39 @@ In order to avoid warnings when building with Xcode for iOS, the following style
   }
   ```
 - Old style cast is not allowed
+
+  **Not allowed**
   ```
   double pi = 3.1415;
-  int val = (int)pi; // Not allowed
+  int val = (int)pi; 
   ```
-  Use rather a more verbose C++ cast style
+  **Compliant solution** using rather a more verbose C++ cast style
   ```
   double pi = 3.1415;
   int val = static_cast<int>(pi);
   ```
 - Identifier should be shorter or equal to 31 characters
-  The following examples are not allowed:
+
+  The following examples are **not allowed**:
   ```
-  typedef enum { car, bus, truck } vpLargeTransportationVehiculeTypename; // Not allowed, type name has 37 characters
-  void computeImageProcessingOnColorImage(const vpImage<vpRGBa> &I); // Not allowed, function name has 34 characters
+  typedef enum { car, bus, truck } vpLargeTransportationVehiculeTypename; // 37 characters
+  void computeImageProcessingOnColorImage(const vpImage<vpRGBa> &I);      // 34 characters
   ```
-  Use rather something like:
+  **Compliant solution** using rather something like:
   ```
   typedef enum { car, bus, truck } vpLargeVehiculeType;
   void computeImageProcessing(const vpImage<vpRGBa> &I); 
   ```
 - Use only one statement per line
+
+  **Not allowed**
   ```
   switch(val) {
     case 1:
       val += 1; break; // Not allowed
   }
   ```
-  Use rather:
+  **Compliant solution**:
   ```
   switch(val) {
     case 1:
@@ -145,13 +152,15 @@ In order to avoid warnings when building with Xcode for iOS, the following style
   }
   ```
 - A function has at least 7 parameters
+
+  **Not allowed**
   ```
   void myFunction(int val1, int val2, int val3, int val4, int val5, int val6, int val7, int val8) // Not allowed
   {
     // do something
   }
   ```
-  Compliant solution:
+  **Compliant solution**:
   ```
   struct myParameters {
     int val1;
@@ -169,6 +178,8 @@ In order to avoid warnings when building with Xcode for iOS, the following style
   }
   ```
 - The prefix increment/decrement form should be used
+
+  **Not allowed**
   ```
   void myFunc(int lim)
   {
@@ -177,7 +188,7 @@ In order to avoid warnings when building with Xcode for iOS, the following style
     }
   }
   ```
-  Use rather:
+  **Compliant code** using rather:
   ```
   void myFunc(int lim)
   {
