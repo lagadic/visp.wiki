@@ -145,6 +145,29 @@ In order to avoid warnings when building with Xcode for iOS, the following style
   }
   ```
 - A function has at least 7 parameters
+  ```
+  void myFunction(int val1, int val2, int val3, int val4, int val5, int val6, int val7, int val8) // Not allowed
+  {
+    // do something
+  }
+  ```
+  Compliant solution:
+  ```
+  struct myParameters {
+    int val1;
+    int val2;
+    int val3;
+    int val4;
+    int val5;
+    int val6;
+    int val7;
+    int val8;
+  };
+  void myFunction(const myParameters &params)
+  {
+    // do something
+  }
+  ```
 - The prefix increment/decrement form should be used
   ```
   void myFunc(int lim)
