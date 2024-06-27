@@ -22,13 +22,14 @@ Other rules for both header and implementation files include:
 - Each file (`.h` or `.cpp`) should end with an empty line to avoid a compiler warning
 - Each header should include `visp3/core/vpConfig.h` before other ViSP headers.
 - Header files must use guarding macros, protecting the files from repeated inclusion: 
-
-        #ifndef VP_MY_NEW_CLASS_H
-        #define VP_MY_NEW_CLASS_H
-
-        #include <visp3/core/vpConfig.h>
-        ...
-        #endif
+  ```
+  #ifndef VP_MY_NEW_CLASS_H
+  #define VP_MY_NEW_CLASS_H
+  
+  #include <visp3/core/vpConfig.h>
+  ...
+  #endif
+  ```
 - C++ macro should be upper-case like in the previous example
 
 ## Naming conventions
@@ -41,15 +42,16 @@ Other rules for both header and implementation files include:
 ## Class implementation conventions
 
 - A class should have a default constructor, a virtual destructor and a copy operator. The header file `vpMyNewClass.h` should contain at least the following:
-
-        class VISP_EXPORT vpMyNewClass
-        {
-        public:
-          vpMyNewClass();                                       // Default constructor
-          virtual ~vpMyNewClass();                              // Virtual destructor
-          const vpMyNewClass& operator=(const vpMyNewClass &v); // Copy operator
-          ...
-        };
+  ```
+  class VISP_EXPORT vpMyNewClass
+  {
+  public:
+    vpMyNewClass();                                       // Default constructor
+    virtual ~vpMyNewClass();                              // Virtual destructor
+    const vpMyNewClass& operator=(const vpMyNewClass &v); // Copy operator
+    ...
+  };
+  ```
 
 ## Documentation
 
@@ -155,7 +157,7 @@ In order to avoid warnings when building with Xcode for iOS, the following style
     VP_EXPLICIT vpExample(int val); // compliant
   }
   ```
-
+- When requested, use `VP_OVERRIDE` macro instead of `override` C++ keyword. This macro is declared int `vpConfig.h` file. 
 - Old style cast is not allowed
 
   **Not allowed**
