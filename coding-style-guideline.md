@@ -126,7 +126,7 @@ In order to avoid warnings when building with Xcode for iOS, the following style
   public:
     vpExample();
     ...
-  }
+  };
   END_VISP_NAMESPACE
   #endif
   ``` 
@@ -151,7 +151,7 @@ In order to avoid warnings when building with Xcode for iOS, the following style
   class VISP_EXPORT vpExample
   {
     public:
-    // explicit vpExample(int val);    // non compliant
+    // explicit vpExample(int val); // non compliant
     VP_EXPLICIT vpExample(int val); // compliant
   }
   ```
