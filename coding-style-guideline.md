@@ -78,8 +78,9 @@ In order to avoid warnings when building with Xcode for iOS, the following style
   void myClass::myMethod(double x, double y)
   ```
 - Putting documentation after members: use doxygen `///<` special character instead of `//!<`
-
-        int var; ///< Value used to... 
+  ```
+  int var; ///< Value used to... 
+  ```
 
 ## Code layout
 
@@ -110,6 +111,40 @@ In order to avoid warnings when building with Xcode for iOS, the following style
     }
   }
   ```
+- Use `BEGIN_VISP_NAMESPACE` and `END_VISP_NAMESPACE` macros declared in `vpConfig.h` to handle `visp` namespace.
+  Since ViSP 3.6.1 we introduce these macros. When CMake `ENABLE_VISP_NAMESPACE` option is enabled, all ViSP classes are inside `visp` namespace. The following example shows how to use these macros, first in the header file (`vpExample.h`)
+  ```
+  #ifndef EXAMPLE_H
+  #define EXAMPLE_H
+
+  #include <visp3/core/vpConfig.h>
+
+  BEGIN_VISP_NAMESPACE
+
+  class VISP_EXPORT vpExample
+  {
+  public:
+    vpExample();
+    ...
+  }
+  END_VISP_NAMESPACE
+  #endif
+  ``` 
+  and then in the `vpExample.cpp` file
+  ```
+  #include <visp3/module/vpExample.h>
+
+  BEGIN_VISP_NAMESPACE
+  /*!
+   * Default constructor.
+   */
+  vpExample::vpExample()
+  {
+     // do something
+  }
+  END_VISP_NAMESPACE
+  ``` 
+
 - Old style cast is not allowed
 
   **Not allowed**
