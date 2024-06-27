@@ -145,6 +145,16 @@ In order to avoid warnings when building with Xcode for iOS, the following style
   END_VISP_NAMESPACE
   ``` 
 - When requested, use `VP_EXPLICIT` macro instead of `explicit` C++ keyword. This macro is declared int `vpConfig.h` file. 
+  ```
+  #include <visp3/core/vpConfig.h>
+
+  class VISP_EXPORT vpExample
+  {
+    public:
+    // explicit vpExample(int val);    // non compliant
+    VP_EXPLICIT vpExample(int val); // compliant
+  }
+  ```
 
 - Old style cast is not allowed
 
