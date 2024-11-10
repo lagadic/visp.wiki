@@ -19,3 +19,13 @@ To detect OpenBLAS from ViSP, set the following environment variable:
 ```
 export OpenBLAS_HOME=<path_to_OpenBLAS>/install
 ```
+
+See also:
+- [OpenBLAS/wiki/Faq](https://github.com/OpenMathLib/OpenBLAS/wiki/Faq)
+
+### update-alternatives
+- [Handle different versions of BLAS and LAPACK](https://wiki.debian.org/DebianScience/LinearAlgebraLibraries)
+
+### Other references
+- [Intel MKL](https://www.intel.com/content/www/us/en/developer/tools/oneapi/onemkl-documentation.html)
+- [Improving R Perfomance by installing optimized BLAS/LAPACK libraries](https://csantill.github.io/RPerformanceWBLAS/)
