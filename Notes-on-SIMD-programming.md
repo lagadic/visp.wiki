@@ -1,3 +1,7 @@
+To enable AVX2: `-DCMAKE_CXX_FLAGS="-mavx -mavx2 -mfma"`
+
+---
+
 Current state on intrinsics code in ViSP:
 * only x86 SSE (no AVX, AVX2, ARM NEON, ...)
 * SSE headers must be included in `.cpp` file to detect if the compiler support the generation of corresponding intrinsics code at **compilation time**:
