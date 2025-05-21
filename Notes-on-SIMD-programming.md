@@ -2,6 +2,11 @@ To enable AVX2: `-DCMAKE_CXX_FLAGS="-mavx -mavx2 -mfma"`
 
 ---
 
+To determine if a shared library has been built with some vectorization instructions set, [see](https://stackoverflow.com/questions/52008788/dynamically-determining-where-a-rogue-avx-512-instruction-is-executing/52291463#52291463):
+- `objdump -d [...]/visp-build/install/lib/libvisp_core.so | grep %ymm0` (`zmm0` for AVX512 registers)
+
+---
+
 Current state on intrinsics code in ViSP:
 * only x86 SSE (no AVX, AVX2, ARM NEON, ...)
 * SSE headers must be included in `.cpp` file to detect if the compiler support the generation of corresponding intrinsics code at **compilation time**:
