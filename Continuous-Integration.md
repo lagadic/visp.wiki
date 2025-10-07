@@ -7,7 +7,7 @@ TODO:
 
 ### Identified redundancies
 
-- between `ubuntu-3rdparty.yml`, `ubuntu-contrib.yml` and `ubuntu-sanitizers.yml`
+- between `ubuntu-3rdparty.yml`, `ubuntu-contrib.yml`, `ubuntu-sanitizers.yml` and `ubuntu-ustk.yml`
 - between `macos-linux-namespace.yml` and `ubuntu-dep-apt.yml`
 - `ubuntu-dep-src.yml` and `ubuntu-ogre-src.yml` could be grouped
 
@@ -61,6 +61,8 @@ TODO:
 | USE_XML2                             |     |     |     |     |     |     |
 | camera_localization (cmake)          | x   |     |     |     |     |     |
 | visp_contrib                         | (x) |     |     |     |     |     |
+| ustk                                 | (x) |     |     |     |     |     |
+| ustk-sample                          | (x) |     |     |     |     |     |
 | visp_sample (cmake)                  |     | x   |     |     |     |     |
 | visp_sample (pkg-config visp.pc)     |     | x   |     |     |     |     |
 | visp_sample (pkg-config visp-config) |     | x   |     |     |     |     |
