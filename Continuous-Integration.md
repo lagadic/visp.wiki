@@ -85,64 +85,67 @@ TODO:
 
 ### Target: Ubuntu aarch64, riscv64, ppc64le, s390x
 
-| Debian Package | other-arch-isolated.yml<br>ubuntu-latest<br>aarch64 | other-arch.yml<br>ubuntu-latest<br>aarch64 | other-arch-isolated.yml<br>ubuntu-latest<br>riscv64 | other-arch-isolated.yml<br>ubuntu-latest<br>ppc64le | other-arch-isolated.yml<br>ubuntu-latest<br>s390x | other-arch.yml<br>ubuntu-latest<br>s390x | 
-|---	                     |:---:|:---:|:---:|:---:|:---:|:---:|
-| gfortran ?                 |     | x   |     |     |     | x   |
-| libdc1394-dev              |     | x   |     |     |     | x   |
-| libeigen3-dev              |     | x   |     |     |     | x   |
-| libgtk-3-dev ?             |     | x   |     |     |     | x   |
-| libglfw3-dev ?             |     | x   |     |     |     | x   |
-| libgl1-mesa-dev ?          |     | x   |     |     |     | x   |
-| libglu1-mesa-dev ?         |     | x   |     |     |     | x   |
-| libjpeg-dev                |     |     |     |     |     |     |
-| liblapack-dev              |     | x   |     |     |     | x   |
-| libopenblas-dev            |     | x   |     |     |     | x   |
-| libopencv-dev              |     | x   |     |     |     | x   |
-| libpcl-dev                 |     |     |     |     |     |     |
-| libpng-dev                 |     |     |     |     |     |     |
-| libpthread-stubs0-dev      |     |     |     |     |     |     |
-| libusb-1.0-0-dev           |     | x   |     |     |     | x   |
-| libssl-dev ?               |     | x   |     |     |     | x   |
-| libv4l-dev                 |     | x   |     |     |     | x   |
-| libx11-dev                 |     | x   |     |     |     | x   |
-| libzbar-dev                |     |     |     |     |     |     |
-| nlohmann-json3-dev         |     |     |     |     |     |     |
-| pkg-config                 |     | x   |     |     |     | x   |
-| BUILD_DEPRECATED_FUNCTIONS |     |     |     |     |     |     |
-| BUILD_DEMOS                | OFF | OFF | OFF | OFF | OFF | OFF |
-| BUILD_EXAMPLES             | OFF | OFF | OFF | OFF | OFF | OFF |
-| BUILD_JAVA                 | OFF | OFF | OFF | OFF | OFF | OFF |
-| BUILD_MODULE_visp_java     |     | OFF |     |     |     | OFF |
-| BUILD_TUTORIALS            | OFF | OFF | OFF | OFF | OFF | OFF |
-| ENABLE_VISP_NAMESPACE      |     |     |     |     |     |     |
-| ENABLE_EXPLICIT_KEYWORD    |     |     |     |     |     |     |
-| USE_BLAS/LAPACK            | OFF |     | OFF | OFF | OFF |     |
-| USE_JPEG                   | OFF |     | OFF | OFF | OFF |     |
-| USE_PNG                    | OFF |     | OFF | OFF | OFF |     |
-| USE_X11                    | OFF |     | OFF | OFF | OFF |     |
-| USE_XML2                   | OFF |     | OFF | OFF | OFF |     |
+| Debian Package | other-arch-isolated.yml | other-arch.yml | 
+|---	                     |:---:|:---:|
+| Ubuntu version             |latest|latest|
+| Target                     |aarch64<br>riscv64<br>ppc64le<br>s390x | aarch64<br>s390x |
+| gfortran ?                 |     | x   |
+| libdc1394-dev              |     | x   |
+| libeigen3-dev              |     | x   |
+| libgtk-3-dev ?             |     | x   |
+| libglfw3-dev ?             |     | x   |
+| libgl1-mesa-dev ?          |     | x   |
+| libglu1-mesa-dev ?         |     | x   |
+| libjpeg-dev                |     |     |
+| liblapack-dev              |     | x   |
+| libopenblas-dev            |     | x   |
+| libopencv-dev              |     | x   |
+| libpcl-dev                 |     |     |
+| libpng-dev                 |     |     |
+| libpthread-stubs0-dev      |     |     |
+| libusb-1.0-0-dev           |     | x   |
+| libssl-dev ?               |     | x   |
+| libv4l-dev                 |     | x   |
+| libx11-dev                 |     | x   |
+| libzbar-dev                |     |     |
+| nlohmann-json3-dev         |     |     |
+| pkg-config                 |     | x   |
+| BUILD_DEPRECATED_FUNCTIONS |     |     |
+| BUILD_DEMOS                | OFF | OFF |
+| BUILD_EXAMPLES             | OFF | OFF |
+| BUILD_JAVA                 | OFF | OFF |
+| BUILD_MODULE_visp_java     |     | OFF |
+| BUILD_TUTORIALS            | OFF | OFF |
+| ENABLE_VISP_NAMESPACE      |     |     |
+| ENABLE_EXPLICIT_KEYWORD    |     |     |
+| USE_BLAS/LAPACK            | OFF |     |
+| USE_JPEG                   | OFF |     |
+| USE_PNG                    | OFF |     |
+| USE_X11                    | OFF |     |
+| USE_XML2                   | OFF |     |
 
 
 ### Target: macOS
 
-| Brew Package | macos-linux-namespace.yml<br>macos-latest | macos.yml<br>macos-14 | macos.yml<br>macos-latest |
-|---	                              |:---:	|---	|---	|
-| libdc1394                           | x  	| x  	| x  	|
-| libjpeg-turbo                       | x  	| x  	| x  	|
-| librealsense                        | x  	| x  	| x  	|
-| nlohmann-json                       | x  	| x  	| x  	|
-| opencv                              | x  	|   	| x  	|
-| pcl                                 | x  	| x  	| x  	|
-| pkg-config                          |    	| x  	| x  	|
-| png                                 |   	| x  	| x  	|
-| zbar                                | x  	| x  	| x  	|
-| USE_BLAS/LAPACK                     | Netlib  |   	|   	|
-| BUILD_DEPRECATED_FUNCTIONS          | OFF  	|   	|   	|
-| ENABLE_VISP_NAMESPACE               | ON  	|   	|   	|
-| ENABLE_EXPLICIT_KEYWORD             | ON  	|   	|   	|
-| visp-sample (cmake)                 |         | yes 	| yes  	|
-| visp-sample (pkg-config visp.pc)    |         | yes 	| yes  	|
-| visp-sample (pkg-config visp-config)|         | yes 	| yes  	|
+| Brew Package | macos-linux-namespace.yml | macos.yml |
+|---	                              |:---:	|:---:	|
+| macOS version                       | latest  | macos-14<br>latest |
+| libdc1394                           | x  	| x  	|
+| libjpeg-turbo                       | x  	| x  	|
+| librealsense                        | x  	| x  	|
+| nlohmann-json                       | x  	| x  	|
+| opencv                              | x  	|   	|
+| pcl                                 | x  	| x  	|
+| pkg-config                          |    	| x  	|
+| png                                 |   	| x  	|
+| zbar                                | x  	| x  	|
+| USE_BLAS/LAPACK                     | Netlib  |   	|
+| BUILD_DEPRECATED_FUNCTIONS          | OFF  	|   	|
+| ENABLE_VISP_NAMESPACE               | ON  	|   	|
+| ENABLE_EXPLICIT_KEYWORD             | ON  	|   	|
+| visp-sample (cmake)                 |         | yes 	|
+| visp-sample (pkg-config visp.pc)    |         | yes 	|
+| visp-sample (pkg-config visp-config)|         | yes 	|
 
 
 
