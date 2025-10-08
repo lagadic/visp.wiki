@@ -43,7 +43,7 @@ TODO:
 | liblapacke ?                         | x   |     |     |     |     |     |     |
 | libomp-dev                           | x   |     |     | x   |     |     |     |
 | libogre-dev                          | x   |     | x   |     |     |     |     |
-| libopenblas-dev                      | x   | x   | x   |     | x   |     |     |
+| libopenblas-dev                      |     | x   | x   |     | x   |     |     |
 | libopencv-dev                        | x   | x   | x   |     | x   | x   |     |
 | libpcl-dev                           | x   |     | x   |     |     | x   |     |
 | libpng-dev                           | x   |     | x   |     |     | x   |     |
