@@ -16,6 +16,7 @@ TODO:
 ### Runner to keep
 - `ubuntu-isolated.yml`
 - `ros.yml`
+- `macos-linux-windows-pixi.yml`
 
 ### Target: Ubuntu x86_64
 
