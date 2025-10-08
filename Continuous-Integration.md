@@ -10,10 +10,16 @@ TODO:
 - between `ubuntu-3rdparty.yml`, `ubuntu-contrib.yml`, `ubuntu-sanitizers.yml` and `ubuntu-ustk.yml`
 - between `macos-linux-namespace.yml` and `ubuntu-dep-apt.yml`
 - `ubuntu-dep-src.yml` and `ubuntu-ogre-src.yml` could be grouped
+- between `coverage.yml` and `valgrind.yml`
+- between `macos-linux-windows-pixi.yml` and `windows-clang.yml` and `windows-msvc.yml`. We could remove `windows-clang.yml` and `windows-msvc.yml`
+
+### Runner to keep
+- `ubuntu-isolated.yml`
+- `ros.yml`
 
 ### Target: Ubuntu x86_64
 
-| Debian Package | ubuntu-3rdparty.yml<br>+<br>ubuntu-contrib.yml<br>+<br>ubuntu-sanitizers.yml| ubuntu-dep-apt.yml| ubuntu-isolated.yml | coverage.yml| macos-linux-namespace.yml | ros.yml |
+| Debian Package | ubuntu-3rdparty.yml<br>+<br>ubuntu-contrib.yml<br>+<br>ubuntu-sanitizers.yml| ubuntu-dep-apt.yml| ubuntu-isolated.yml | coverage.yml+<br>valgrind.yml| macos-linux-namespace.yml | ros.yml |
 |---	                               |:---:|:---:|:---:|:---:|:---:|:---:|
 | Ubuntu version                       | 22.04<br>latest | 22.04<br>latest | latest | latest | latest | 20.04 noetic<br>22.04 humble<br>24.04 jazzy|
 | c++ standard                         |     | 98,11,17| 17    |     |     |
@@ -45,6 +51,7 @@ TODO:
 | libzbar-dev                          |     |     |     | x   | x   |     |
 | nlohmann-json3-dev                   | x   | x   |     | x   | x   |     |
 | pkg-config                           |     |     |     |     |     |     |
+| valgrind                             |     |     |     | (x) |     |     |
 | BUILD_DEPRECATED_FUNCTIONS           |     |     |     | OFF | OFF |     |
 | BUILD_DEMOS                          | OFF | OFF |     |     |     |     |
 | BUILD_EXAMPLES                       | OFF | OFF |     |     |     |     |
