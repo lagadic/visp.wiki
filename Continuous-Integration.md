@@ -9,7 +9,7 @@ TODO:
 
 - between `ubuntu-3rdparty.yml`, `ubuntu-contrib.yml`, `ubuntu-sanitizers.yml` and `ubuntu-ustk.yml`
 - between `macos-linux-namespace.yml` and `ubuntu-dep-apt.yml`
-- `ubuntu-dep-src.yml` and `ubuntu-ogre-src.yml` could be grouped
+- between `ubuntu-dep-src.yml` and `ubuntu-ogre-src.yml`
 - between `coverage.yml` and `valgrind.yml`
 - between `macos-linux-windows-pixi.yml` and `windows-clang.yml` and `windows-msvc.yml`. We could remove `windows-clang.yml` and `windows-msvc.yml`
 
