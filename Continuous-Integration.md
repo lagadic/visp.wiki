@@ -18,6 +18,12 @@ TODO:
 - `ros.yml`
 - `macos-linux-windows-pixi.yml`
 
+### Modifications
+
+- Merged `ubuntu-dep-src.yml` and `ubuntu-ogre-src.yml` into `ubuntu-dep-src.yml` 
+
+- Removed `ubuntu-ogre-src.yml`
+
 ### Target: Ubuntu x86_64
 
 | Debian Package | macos-linux-windows-pixi.yml|ubuntu-3rdparty.yml<br>+<br>ubuntu-contrib.yml<br>+<br>ubuntu-sanitizers.yml| ubuntu-dep-apt.yml| ubuntu-isolated.yml | coverage.yml+<br>valgrind.yml| macos-linux-namespace.yml | ros.yml |
