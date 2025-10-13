@@ -22,7 +22,7 @@ TODO:
 
 - Merged `ubuntu-dep-src.yml` and `ubuntu-ogre-src.yml` into `ubuntu-dep-src.yml` 
 
-- Removed `ubuntu-ogre-src.yml`
+- Removed `ubuntu-ogre-src.yml`, `coverage.yml`
 
 ### Target: Ubuntu x86_64
 
