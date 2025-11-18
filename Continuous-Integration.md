@@ -24,6 +24,50 @@ TODO:
 
 - Removed `ubuntu-ogre-src.yml`, `coverage.yml`, `windows-clang.yaml` and `windows-msvc.yaml`
 
+## GHA build times and specific keywords to skip GHA
+
+See [PR #1823](https://github.com/lagadic/visp/pull/1823).
+
+Some specific keywords in the commit message allow for enabling/disabling long CI running time:
+- `[SKIP-CI ALL]` concerned GHA are not run (GHA that runs fast does not have this filtering option)
+- `[SKIP-CI UBUNTU-DEP-SRC]` to skip Ubuntu-dep-src GHA
+- `[ENABLE-CI UBUNTU-DEP-SRC]` to be used with `[SKIP-CI ALL]` to enable a specific GHA
+
+Git reword can be used to remove these keywords in the commit message afterward ([Changing a commit message](https://docs.github.com/en/pull-requests/committing-changes-to-your-project/creating-and-editing-commits/changing-a-commit-message)):
+- `git rebase -i HEAD~N`
+- `r`
+- `git push --force-with-lease`
+
+Can be overengineering. The other option is quite straightforward:
+- just delete the yaml file and push
+
+The time taken for the CI can be really big, an example with some approximately timing:
+
+| Runner name | Number of jobs | Approx running time for each job | Total running time | Skip CI Keyword |
+|---|---|---|---|---|
+| CI - Coverage via Pixi | 3 | ~1h10 |   | [PIXI-COV] |
+| CI - MacOS/Linux/Windows via Pixi | 12 |   | ~2h10 | [PIXI] |
+| iOS | 1 | ~7 min |   |   |
+| MacOS | 2 | ~40 min |   | [MACOS] |
+| MacOS-Linux-Namespace | 2 | ~30 min |   | [MACOS-LINUX-NS] |
+| Nix CI | 2 | ~25 min |   |   |
+| Other-architectures | 2 | ~2h10 |   | [OTHER-ARCH] |
+| Other-architectures-isolated | 4 |   | ~3h40 | [OTHER-ARCH-ISOLATED] |
+| ROS | 3 | ~20 min |   | [ROS] |
+| Ubuntu-3rdparty | 4 | ~10 min |   |   |
+| Ubuntu-contrib | 4 | ~10 min |   |   |
+| Ubuntu-dep-apt | 24 |   |  ~2h50 | [UBUNTU-DEP-APT] |
+| Ubuntu-dep-src | 2 | ~2h |   | [UBUNTU-DEP-SRC] |
+| Ubuntu-isolated | 1 | ~10 min |   |   |
+| Ubuntu-python-bindings-venv | 1 | ~13 min |   |   |
+| Ubuntu-ustk | 2 | ~20 min |   | [UBUNTU-USTK] |
+| Ubuntu-valgrind | 1 | ~1h5 |   | [UBUNTU-VALGRIND] |
+| Ubuntu-sanitizers | 4 | ~20 min |   | [UBUNTU-SANITIZERS] |
+
+"Total running time" (when the time between different jobs are too different) corresponds to the total time to run all the jobs in a GHA file:
+- the total time is not the sum of the elapsed times of all the jobs &rarr; concurrent runners
+- the total time incorporates also the time for a GHA to have an available runner (2 jobs for a GHA that takes 10 min each &rarr; the total time is not necessarily 20 min)
+
 ### Target: Ubuntu x86_64
 
 | Debian Package | macos-linux-windows-pixi.yml|ubuntu-3rdparty.yml<br>+<br>ubuntu-contrib.yml<br>+<br>ubuntu-sanitizers.yml| ubuntu-dep-apt.yml| ubuntu-isolated.yml | coverage.yml+<br>valgrind.yml| macos-linux-namespace.yml | ros.yml |
