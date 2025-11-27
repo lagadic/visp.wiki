@@ -35,7 +35,7 @@ Some specific keywords in the commit message allow for enabling/disabling long C
 
 Git reword can be used to remove these keywords in the commit message afterward ([Changing a commit message](https://docs.github.com/en/pull-requests/committing-changes-to-your-project/creating-and-editing-commits/changing-a-commit-message)):
 - `git rebase -i HEAD~N`
-- `r`
+- `r` (for reword)
 - `git push --force-with-lease`
 
 Can be overengineering. The other option is quite straightforward:
@@ -43,7 +43,7 @@ Can be overengineering. The other option is quite straightforward:
 
 The time taken for the CI can be really big, an example with some approximately timing:
 
-| Runner name | Number of jobs | Approx running time for each job | Total running time | Skip CI Keyword |
+| Runner name | Number of jobs | Approx running time for each job | Total running time | Skip CI Keyword (`[SKIP-CI/ENABLE-CI + <>]`) |
 |---|---|---|---|---|
 | CI - Coverage via Pixi | 3 | ~1h10 |   | [PIXI-COV] |
 | CI - MacOS/Linux/Windows via Pixi | 12 |   | ~2h10 | [PIXI] |
