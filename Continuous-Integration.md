@@ -54,8 +54,8 @@ The time taken for the CI can be really big, an example with some approximately 
 | Other-architectures | 2 | ~2h10 |   | [OTHER-ARCH] |
 | Other-architectures-isolated | 4 |   | ~3h40 | [OTHER-ARCH-ISOLATED] |
 | ROS | 3 | ~20 min |   | [ROS] |
-| Ubuntu-3rdparty | 4 | ~10 min |   |   |
-| Ubuntu-contrib | 4 | ~10 min |   |   |
+| ~~Ubuntu-3rdparty~~ | ~~4~~ | <s>~10 min</s> |   |   |
+| ~~Ubuntu-contrib~~ | ~~4~~ | <s>~10 min</s> |   |   |
 | Ubuntu-dep-apt | 24 |   |  ~2h50 | [UBUNTU-DEP-APT] |
 | Ubuntu-dep-src | 2 | ~2h |   | [UBUNTU-DEP-SRC] |
 | Ubuntu-isolated | 1 | ~10 min |   |   |
