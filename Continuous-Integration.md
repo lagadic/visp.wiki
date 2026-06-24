@@ -7,7 +7,7 @@ TODO:
 
 ### Identified redundancies
 
-- between `ubuntu-3rdparty.yml`, `ubuntu-contrib.yml`, `ubuntu-sanitizers.yml` and `ubuntu-ustk.yml`
+- between `ubuntu-sanitizers.yml` and `ubuntu-ustk.yml`
 - between `macos-linux-namespace.yml` and `ubuntu-dep-apt.yml`
 - between `ubuntu-dep-src.yml` and `ubuntu-ogre-src.yml`
 - between `coverage.yml` and `valgrind.yml`
