@@ -80,8 +80,8 @@ The time taken for the CI can be really big, an example with some approximately 
 | libcblas                             | x   |     |     |     |     |     |     |     |     |
 | libcomedi-dev                        |     |     | x   |     |     |     |     |     |     |
 | libcoin-dev                          | x   |     | x   |     |     |     |     |     |     |
-| libdc1394-dev                        | x   |     |     |     |     |     |     |     |     |
-| libeigen3-dev                        | x   | x   | x   |     | x   | x   |     |     |     |
+| libdc1394-dev                        | x   |     |     |     |     |     |     | x   |     |
+| libeigen3-dev                        | x   | x   | x   |     | x   | x   |     | x   |     |
 | libfreenect-dev                      |     |     | x   |     |     |     |     |     |     |
 | libgtk-2-dev                         | x   |     |     |     |     |     |     |     |     |
 | libgtk-3-dev ?                       |     |     |     |     |     |     |     | x   |     |
@@ -90,7 +90,7 @@ The time taken for the CI can be really big, an example with some approximately 
 | libglu1-mesa-dev ?                   |     |     |     |     |     |     |     | x   |     |
 | libjpeg-dev                          |     |     | x   |     |     | x   |     |     |     |
 | libjpegturbo-dev                     | x   |     |     |     |     |     |     |     |     |
-| liblapack-dev                        | x   | x   | x   |     | x   | x   |     |     |     |
+| liblapack-dev                        | x   | x   | x   |     | x   | x   |     | x   |     |
 | liblapacke ?                         | x   |     |     |     |     |     |     |     |     |
 | libomp-dev                           | x   |     |     | x   |     |     |     |     |     |
 | libogre-dev                          | x   |     | x   |     |     |     |     |     |     |
