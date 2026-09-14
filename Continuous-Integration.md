@@ -70,69 +70,69 @@ The time taken for the CI can be really big, an example with some approximately 
 
 ### Target: Ubuntu x86_64
 
-| Debian Package | macos-linux-windows-pixi.yml|ubuntu-sanitizers.yml| ubuntu-dep-apt.yml| ubuntu-isolated.yml | coverage-pixi.yml+<br>valgrind.yml| macos-linux-namespace.yml | ros.yml | ubuntu-dep-src | ubuntu-venv |
-|---	                               |:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| Ubuntu version                       | all | latest | 22.04<br>latest | latest | latest | latest | 20.04 noetic<br>22.04 humble<br>24.04 jazzy|     |     |
-| c++ standard                         |     |     | 98,11,17| 17    |     |     |     |     |     |
-| doxygen                              | x   |     |     |     |     |     |     |     |     |
-| gfortran ?                           |     |     |     |     |     |     |     |     |     |
-| libblas-dev                          | x   | (x) |     |     |     |     |     |     |     |
-| libcblas                             | x   |     |     |     |     |     |     |     |     |
-| libcomedi-dev                        |     |     | x   |     |     |     |     |     |     |
-| libcoin-dev                          | x   |     | x   |     |     |     |     |     |     |
-| libdc1394-dev                        | x   |     |     |     |     |     |     | x   | x   |
-| libeigen3-dev                        | x   | x   | x   |     | x   | x   |     | x   | x   |
-| libfreenect-dev                      |     |     | x   |     |     |     |     |     |     |
-| libgtk-2-dev                         | x   |     |     |     |     |     |     |     |     |
-| libgtk-3-dev ?                       |     |     |     |     |     |     |     | x   |     |
-| libglfw3-dev ?                       |     |     |     |     |     |     |     | x   |     |
-| libgl1-mesa-dev ?                    |     |     |     |     |     |     |     | x   |     |
-| libglu1-mesa-dev ?                   |     |     |     |     |     |     |     | x   |     |
-| libjpeg-dev                          |     |     | x   |     |     | x   |     |     |     |
-| libjpegturbo-dev                     | x   |     |     |     |     |     |     |     |     |
-| liblapack-dev                        | x   | x   | x   |     | x   | x   |     | x   | x   |
-| liblapacke ?                         | x   |     |     |     |     |     |     |     |     |
-| libomp-dev                           | x   |     |     | x   |     |     |     |     |     |
-| libogre-dev                          | x   |     | x   |     |     |     |     | src |     |
-| libopenblas-dev                      |     | x   | x   |     | x   |     |     |     | x   |
-| libopencv-dev                        | x   | x   | x   |     | x   | x   |     | src | x   |
-| libpcl-dev                           | x   |     | x   |     |     | x   |     | src |     |
-| libpng-dev                           | x   |     | x   |     |     | x   |     |     |     |
-| libpthread-stubs0-dev                |     |     |     |     |     | x   |     |     |     |
-| librealsense-dev                     | x   |     |     |     |     |     |     | src |     |
-| librtde-dev                          |     |     | x   |     |     |     |     | src |     |
-| libssl-dev ?                         |     |     |     |     |     |     |     | src |     |
-| libusb-1.0-0-dev                     |     |     |     |     |     |     |     | x   |     |
-| libv4l-dev                           |     | x   | x   |     | x   | x   |     | x   | x   |
-| libx11-dev                           | x   | x   | x   |     | x   | x   |     | x   | x   |
-| libxml2                              | x   |     |     |     |     |     |     |     |     |
-| libzbar-dev                          | x   |     |     |     | x   | x   |     |     |     |
-| nlohmann-json3-dev                   | x   | x   | x   |     | x   | x   |     | x   | x   |
-| pkg-config                           | x   |     |     |     |     |     |     | x   |     |
-| valgrind                             |     |     |     |     | (x) |     |     |     |     |
-| BUILD_DEPRECATED_FUNCTIONS           |     |     |     |     | OFF | OFF |     |     | OFF |
-| BUILD_DEMOS                          |     | OFF | OFF |     |     |     |     |     | OFF |
-| BUILD_EXAMPLES                       |     | OFF | OFF |     |     |     |     |     | OFF |
-| BUILD_JAVA                           | OFF |     |     | OFF |     |     |     |     | ON  |
-| BUILD_MODULE_visp_python_bindings    | ON  | OFF | OFF | OFF | ON  | OFF | OFF | OFF | ON  |
-| BUILD_MODULE_visp_rbt                | ON  | OFF | OFF | OFF | ON  | OFF | OFF | OFF | OFF |
-| BUILD_TESTS                          |     | OFF | OFF |     |     |     |     |     | OFF |
-| BUILD_TUTORIALS                      |     | OFF | OFF |     |     |     |     |     | OFF |
-| ENABLE_VISP_NAMESPACE                |     |     |     |     |     | ON  |     |     |     |
-| ENABLE_EXPLICIT_KEYWORD              |     |     |     |     |     | ON  |     |     |     |
-| USE_BLAS/LAPACK                      |     |     |     | OFF |     |     |     |     |     |
-| USE_JPEG                             |     |     |     | OFF |     |     |     |     |     |
-| USE_PNG                              |     |     |     | OFF |     |     |     |     |     |
-| USE_X11                              |     |     |     | OFF |     |     |     |     |     |
-| USE_XML2                             |     |     |     |     |     |     |     |     |     |
-| camera_localization (cmake)          |     | x   |     |     |     |     |     | x   |     |
-| visp_contrib                         |     | (x) |     |     |     |     |     |     |     |
-| ustk                                 |     | (x) |     |     |     |     |     |     |     |
-| ustk-sample                          |     | (x) |     |     |     |     |     |     |     |
-| visp_sample (cmake)                  |     |     | x   |     |     |     |     |     |     |
-| visp_sample (pkg-config visp.pc)     |     |     | x   |     |     |     |     |     |     |
-| visp_sample (pkg-config visp-config) |     |     | x   |     |     |     |     |     |     |
-| visp_started (cmake)                 |     |     | x   |     |     |     |     | x   |     |
+| Debian Package | macos-linux-windows-pixi.yml|ubuntu-sanitizers.yml| ubuntu-dep-apt.yml| ubuntu-isolated.yml | coverage-pixi.yml+<br>valgrind.yml| macos-linux-namespace.yml | ros.yml | ubuntu-dep-src | ubuntu-venv | ubuntu-ustk
+|---	                               |:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| Ubuntu version                       | all | latest | 22.04<br>latest | latest | latest | latest | 20.04 noetic<br>22.04 humble<br>24.04 jazzy|     |     | latest |
+| c++ standard                         |     |     | 98,11,17| 17    |     |     |     |     |     |     |
+| doxygen                              | x   |     |     |     |     |     |     |     |     |     |
+| gfortran ?                           |     |     |     |     |     |     |     |     |     |     |
+| libblas-dev                          | x   | (x) |     |     |     |     |     |     |     |     |
+| libcblas                             | x   |     |     |     |     |     |     |     |     |     |
+| libcomedi-dev                        |     |     | x   |     |     |     |     |     |     |     |
+| libcoin-dev                          | x   |     | x   |     |     |     |     |     |     |     |
+| libdc1394-dev                        | x   |     |     |     |     |     |     | x   | x   | x   |
+| libeigen3-dev                        | x   | x   | x   |     | x   | x   |     | x   | x   | x   |
+| libfreenect-dev                      |     |     | x   |     |     |     |     |     |     |     |
+| libgtk-2-dev                         | x   |     |     |     |     |     |     |     |     |     |
+| libgtk-3-dev ?                       |     |     |     |     |     |     |     | x   |     |     |
+| libglfw3-dev ?                       |     |     |     |     |     |     |     | x   |     |     |
+| libgl1-mesa-dev ?                    |     |     |     |     |     |     |     | x   |     |     |
+| libglu1-mesa-dev ?                   |     |     |     |     |     |     |     | x   |     |     |
+| libjpeg-dev                          |     |     | x   |     |     | x   |     |     |     |     |
+| libjpegturbo-dev                     | x   |     |     |     |     |     |     |     |     |     |
+| liblapack-dev                        | x   | x   | x   |     | x   | x   |     | x   | x   | x   |
+| liblapacke ?                         | x   |     |     |     |     |     |     |     |     |     |
+| libomp-dev                           | x   |     |     | x   |     |     |     |     |     |     |
+| libogre-dev                          | x   |     | x   |     |     |     |     | src |     |     |
+| libopenblas-dev                      |     | x   | x   |     | x   |     |     |     | x   | x   |
+| libopencv-dev                        | x   | x   | x   |     | x   | x   |     | src | x   | x   |
+| libpcl-dev                           | x   |     | x   |     |     | x   |     | src |     |     |
+| libpng-dev                           | x   |     | x   |     |     | x   |     |     |     |     |
+| libpthread-stubs0-dev                |     |     |     |     |     | x   |     |     |     |     |
+| librealsense-dev                     | x   |     |     |     |     |     |     | src |     |     |
+| librtde-dev                          |     |     | x   |     |     |     |     | src |     |     |
+| libssl-dev ?                         |     |     |     |     |     |     |     | x   |     |     |
+| libusb-1.0-0-dev                     |     |     |     |     |     |     |     | x   |     |     |
+| libv4l-dev                           |     | x   | x   |     | x   | x   |     | x   | x   | x   |
+| libx11-dev                           | x   | x   | x   |     | x   | x   |     | x   | x   | x   |
+| libxml2                              | x   |     |     |     |     |     |     |     |     |     |
+| libzbar-dev                          | x   |     |     |     | x   | x   |     |     |     |     |
+| nlohmann-json3-dev                   | x   | x   | x   |     | x   | x   |     | x   | x   | x   |
+| pkg-config                           | x   |     |     |     |     |     |     | x   |     |     |
+| valgrind                             |     |     |     |     | (x) |     |     |     |     |     |
+| BUILD_DEPRECATED_FUNCTIONS           |     |     |     |     | OFF | OFF |     |     | OFF |     |
+| BUILD_DEMOS                          |     | OFF | OFF |     |     |     |     |     | OFF |     |
+| BUILD_EXAMPLES                       |     | OFF | OFF |     |     |     |     |     | OFF |     |
+| BUILD_JAVA                           | OFF |     |     | OFF |     |     |     |     | ON  | ON  |
+| BUILD_MODULE_visp_python_bindings    | ON  | OFF | OFF | OFF | ON  | OFF | OFF | OFF | ON  | OFF |
+| BUILD_MODULE_visp_rbt                | ON  | OFF | OFF | OFF | ON  | OFF | OFF | OFF | OFF | OFF |
+| BUILD_TESTS                          |     | OFF | OFF |     |     |     |     |     | OFF |     |
+| BUILD_TUTORIALS                      |     | OFF | OFF |     |     |     |     |     | OFF |     |
+| ENABLE_VISP_NAMESPACE                |     |     |     |     |     | ON  |     |     |     |     |
+| ENABLE_EXPLICIT_KEYWORD              |     |     |     |     |     | ON  |     |     |     |     |
+| USE_BLAS/LAPACK                      |     |     |     | OFF |     |     |     |     |     |     |
+| USE_JPEG                             |     |     |     | OFF |     |     |     |     |     |     |
+| USE_PNG                              |     |     |     | OFF |     |     |     |     |     |     |
+| USE_X11                              |     |     |     | OFF |     |     |     |     |     |     |
+| USE_XML2                             |     |     |     |     |     |     |     |     |     |     |
+| camera_localization (cmake)          |     | x   |     |     |     |     |     | x   |     |     |
+| visp_contrib                         |     |     | x   |     |     |     |     |     |     |     |
+| ustk                                 |     |     |     |     |     |     |     |     |     | x   |
+| ustk-sample                          |     |     |     |     |     |     |     |     |     | x   |
+| visp_sample (cmake)                  |     |     | x   |     |     |     |     |     |     |     |
+| visp_sample (pkg-config visp.pc)     |     |     | x   |     |     |     |     |     |     |     |
+| visp_sample (pkg-config visp-config) |     |     | x   |     |     |     |     |     |     |     |
+| visp_started (cmake)                 |     |     | x   |     |     |     |     | x   |     |     |
 
 ### Target: Ubuntu aarch64, riscv64, ppc64le, s390x
 
