@@ -70,7 +70,7 @@ The time taken for the CI can be really big, an example with some approximately 
 
 ### Target: Ubuntu x86_64
 
-| Debian Package | macos-linux-windows-pixi.yml|ubuntu-sanitizers.yml| ubuntu-dep-apt.yml| ubuntu-isolated.yml | coverage.yml+<br>valgrind.yml| macos-linux-namespace.yml | ros.yml |
+| Debian Package | macos-linux-windows-pixi.yml|ubuntu-sanitizers.yml| ubuntu-dep-apt.yml| ubuntu-isolated.yml | coverage-pixi.yml+<br>valgrind.yml| macos-linux-namespace.yml | ros.yml |
 |---	                               |:---:|:---:|:---:|:---:|:---:|:---:|:---:|
 | Ubuntu version                       | all | 22.04<br>latest | 22.04<br>latest | latest | latest | latest | 20.04 noetic<br>22.04 humble<br>24.04 jazzy|
 | c++ standard                         |     |     | 98,11,17| 17    |     |     |
@@ -114,7 +114,9 @@ The time taken for the CI can be really big, an example with some approximately 
 | BUILD_DEMOS                          |     | OFF | OFF |     |     |     |     |
 | BUILD_EXAMPLES                       |     | OFF | OFF |     |     |     |     |
 | BUILD_JAVA                           |     |     |     | OFF |     |     |     |
-| BUILD_MODULE_visp_java               |     |     |     |     |     |     |     |
+| BUILD_MODULE_visp_java               | OFF | OFF | OFF | OFF | OFF | OFF | OFF |
+| BUILD_MODULE_visp_python_bindings    | ON  | OFF | OFF | OFF | ON  | OFF | OFF |
+| BUILD_MODULE_visp_rbt                | ON  | OFF | OFF | OFF | ON  | OFF | OFF |
 | BUILD_TESTS                          |     | OFF | OFF |     |     |     |     |
 | BUILD_TUTORIALS                      |     | OFF | OFF |     |     |     |     |
 | ENABLE_VISP_NAMESPACE                |     |     |     |     |     | ON  |     |
@@ -177,25 +179,27 @@ The time taken for the CI can be really big, an example with some approximately 
 
 ### Target: macOS
 
-| Brew Package | macos-linux-namespace.yml | macos.yml |
-|---	                              |:---:	|:---:	|
-| macOS version                       | latest  | macos-14<br>latest |
-| libdc1394                           | x  	| x  	|
-| libjpeg-turbo                       | x  	| x  	|
-| librealsense                        | x  	| x  	|
-| nlohmann-json                       | x  	| x  	|
-| opencv                              | x  	|   	|
-| pcl                                 | x  	| x  	|
-| pkg-config                          |    	| x  	|
-| png                                 |   	| x  	|
-| zbar                                | x  	| x  	|
-| USE_BLAS/LAPACK                     | Netlib  |   	|
-| BUILD_DEPRECATED_FUNCTIONS          | OFF  	|   	|
-| ENABLE_VISP_NAMESPACE               | ON  	|   	|
-| ENABLE_EXPLICIT_KEYWORD             | ON  	|   	|
-| visp-sample (cmake)                 |         | yes 	|
-| visp-sample (pkg-config visp.pc)    |         | yes 	|
-| visp-sample (pkg-config visp-config)|         | yes 	|
+| Brew Package | macos-linux-namespace.yml | macos.yml | coverage-pixi.yml |
+|---	                              |:---:	|:---:	|     |
+| macOS version                       | latest  | macos-14<br>latest | macos-15-intel<br>latest |
+| libdc1394                           | x  	| x  	| x   |
+| libjpeg-turbo                       | x  	| x  	| x   |
+| librealsense                        | x  	| x  	| x   |
+| nlohmann-json                       | x  	| x  	| x   |
+| opencv                              | x  	|   	| x   |
+| pcl                                 | x  	| x  	| x   |
+| pkg-config                          | x  	| x  	| x   |
+| png                                 | x 	| x  	| x   |
+| zbar                                | x  	| x  	| x   |
+| USE_BLAS/LAPACK                     | Netlib  |   	|     |
+| BUILD_DEPRECATED_FUNCTIONS          | OFF  	|   	| OFF |
+| BUILD_MODULE_visp_python_bindings   | ON      | OFF   | ON  |
+| BUILD_MODULE_visp_rbt               | ON      | OFF   | ON  |
+| ENABLE_VISP_NAMESPACE               | ON  	|   	| ON  |
+| ENABLE_EXPLICIT_KEYWORD             | ON  	|   	| OFF |
+| visp-sample (cmake)                 |         | yes 	|     |
+| visp-sample (pkg-config visp.pc)    |         | yes 	|     |
+| visp-sample (pkg-config visp-config)|         | yes 	|     |
 
 
 
