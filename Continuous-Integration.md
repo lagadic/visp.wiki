@@ -93,30 +93,29 @@ The time taken for the CI can be really big, an example with some approximately 
 | liblapack-dev                        | x   | x   | x   |     | x   | x   |     | x   |     |
 | liblapacke ?                         | x   |     |     |     |     |     |     |     |     |
 | libomp-dev                           | x   |     |     | x   |     |     |     |     |     |
-| libogre-dev                          | x   |     | x   |     |     |     |     |     |     |
+| libogre-dev                          | x   |     | x   |     |     |     |     | src |     |
 | libopenblas-dev                      |     | x   | x   |     | x   |     |     |     |     |
-| libopencv-dev                        | x   | x   | x   |     | x   | x   |     |     |     |
-| libpcl-dev                           | x   |     | x   |     |     | x   |     |     |     |
+| libopencv-dev                        | x   | x   | x   |     | x   | x   |     | src |     |
+| libpcl-dev                           | x   |     | x   |     |     | x   |     | src |     |
 | libpng-dev                           | x   |     | x   |     |     | x   |     |     |     |
 | libpthread-stubs0-dev                |     |     |     |     |     | x   |     |     |     |
-| librealsense-dev                     | x   |     |     |     |     |     |     |     |     |
-| librtde-dev                          |     |     | x   |     |     |     |     |     |     |
-| libssl-dev ?                         |     |     |     |     |     |     |     |     |     |
-| libusb-1.0-0-dev                     |     |     |     |     |     |     |     |     |     |
-| libv4l-dev                           |     | x   | x   |     | x   | x   |     |     |     |
-| libx11-dev                           | x   | x   | x   |     | x   | x   |     |     |     |
+| librealsense-dev                     | x   |     |     |     |     |     |     | src |     |
+| librtde-dev                          |     |     | x   |     |     |     |     | src |     |
+| libssl-dev ?                         |     |     |     |     |     |     |     | src |     |
+| libusb-1.0-0-dev                     |     |     |     |     |     |     |     | x   |     |
+| libv4l-dev                           |     | x   | x   |     | x   | x   |     | x   |     |
+| libx11-dev                           | x   | x   | x   |     | x   | x   |     | x   |     |
 | libxml2                              | x   |     |     |     |     |     |     |     |     |
 | libzbar-dev                          | x   |     |     |     | x   | x   |     |     |     |
-| nlohmann-json3-dev                   | x   | x   | x   |     | x   | x   |     |     |     |
-| pkg-config                           | x   |     |     |     |     |     |     |     |     |
+| nlohmann-json3-dev                   | x   | x   | x   |     | x   | x   |     | x   |     |
+| pkg-config                           | x   |     |     |     |     |     |     | x   |     |
 | valgrind                             |     |     |     |     | (x) |     |     |     |     |
 | BUILD_DEPRECATED_FUNCTIONS           |     |     |     |     | OFF | OFF |     |     |     |
 | BUILD_DEMOS                          |     | OFF | OFF |     |     |     |     |     |     |
 | BUILD_EXAMPLES                       |     | OFF | OFF |     |     |     |     |     |     |
 | BUILD_JAVA                           |     |     |     | OFF |     |     |     |     |     |
-| BUILD_MODULE_visp_java               | OFF | OFF | OFF | OFF | OFF | OFF | OFF |     |     |
-| BUILD_MODULE_visp_python_bindings    | ON  | OFF | OFF | OFF | ON  | OFF | OFF |     | ON  |
-| BUILD_MODULE_visp_rbt                | ON  | OFF | OFF | OFF | ON  | OFF | OFF |     |     |
+| BUILD_MODULE_visp_python_bindings    | ON  | OFF | OFF | OFF | ON  | OFF | OFF | OFF | ON  |
+| BUILD_MODULE_visp_rbt                | ON  | OFF | OFF | OFF | ON  | OFF | OFF | OFF |     |
 | BUILD_TESTS                          |     | OFF | OFF |     |     |     |     |     |     |
 | BUILD_TUTORIALS                      |     | OFF | OFF |     |     |     |     |     |     |
 | ENABLE_VISP_NAMESPACE                |     |     |     |     |     | ON  |     |     |     |
@@ -126,14 +125,14 @@ The time taken for the CI can be really big, an example with some approximately 
 | USE_PNG                              |     |     |     | OFF |     |     |     |     |     |
 | USE_X11                              |     |     |     | OFF |     |     |     |     |     |
 | USE_XML2                             |     |     |     |     |     |     |     |     |     |
-| camera_localization (cmake)          |     | x   |     |     |     |     |     |     |     |
+| camera_localization (cmake)          |     | x   |     |     |     |     |     | x   |     |
 | visp_contrib                         |     | (x) |     |     |     |     |     |     |     |
 | ustk                                 |     | (x) |     |     |     |     |     |     |     |
 | ustk-sample                          |     | (x) |     |     |     |     |     |     |     |
 | visp_sample (cmake)                  |     |     | x   |     |     |     |     |     |     |
 | visp_sample (pkg-config visp.pc)     |     |     | x   |     |     |     |     |     |     |
 | visp_sample (pkg-config visp-config) |     |     | x   |     |     |     |     |     |     |
-| visp_started (cmake)                 |     | x   | x   |     |     |     |     |     |     |
+| visp_started (cmake)                 |     | x   | x   |     |     |     |     | x   |     |
 
 ### Target: Ubuntu aarch64, riscv64, ppc64le, s390x
 
