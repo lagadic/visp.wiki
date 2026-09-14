@@ -178,27 +178,27 @@ The time taken for the CI can be really big, an example with some approximately 
 
 ### Target: macOS
 
-| Brew Package | macos-linux-namespace.yml | macos.yml | coverage-pixi.yml |
-|---	                              |:---:	|:---:	|:---:|
-| macOS version                       | latest  | macos-14<br>latest | macos-15-intel<br>latest |
-| libdc1394                           | x  	| x  	| x   |
-| libjpeg-turbo                       | x  	| x  	| x   |
-| librealsense                        | x  	| x  	| x   |
-| nlohmann-json                       | x  	| x  	| x   |
-| opencv                              | x  	|   	| x   |
-| pcl                                 | x  	| x  	| x   |
-| pkg-config                          | x  	| x  	| x   |
-| png                                 | x 	| x  	| x   |
-| zbar                                | x  	| x  	| x   |
-| USE_BLAS/LAPACK                     | Netlib  |   	|     |
-| BUILD_DEPRECATED_FUNCTIONS          | OFF  	|   	| OFF |
-| BUILD_MODULE_visp_python_bindings   | ON      | OFF   | ON  |
-| BUILD_MODULE_visp_rbt               | ON      | OFF   | ON  |
-| ENABLE_VISP_NAMESPACE               | ON  	|   	| ON  |
-| ENABLE_EXPLICIT_KEYWORD             | ON  	|   	| OFF |
-| visp-sample (cmake)                 |         | yes 	|     |
-| visp-sample (pkg-config visp.pc)    |         | yes 	|     |
-| visp-sample (pkg-config visp-config)|         | yes 	|     |
+| Brew Package | macos-linux-namespace.yml | macos.yml | coverage-pixi.yml | macos-linux-windows-pixi.yml |
+|---	                              |:---:	|:---:	|:---:|:---:|
+| macOS version                       | latest  | macos-14<br>latest | macos-15-intel<br>latest |  macos-15-intel<br>latest |
+| libdc1394                           | x  	| x  	| x   | x   |
+| libjpeg-turbo                       | x  	| x  	| x   | x   |
+| librealsense                        | x  	| x  	| x   | x   |
+| nlohmann-json                       | x  	| x  	| x   | x   |
+| opencv                              | x  	|   	| x   | x   |
+| pcl                                 | x  	| x  	| x   | x   |
+| pkg-config                          | x  	| x  	| x   | x   |
+| png                                 | x 	| x  	| x   | x   |
+| zbar                                | x  	| x  	| x   | x   |
+| USE_BLAS/LAPACK                     | Netlib  |   	|     |     |
+| BUILD_DEPRECATED_FUNCTIONS          | OFF  	|   	| OFF |     |
+| BUILD_MODULE_visp_python_bindings   | ON      | OFF   | ON  | ON  |
+| BUILD_MODULE_visp_rbt               | ON      | OFF   | ON  | ON  |
+| ENABLE_VISP_NAMESPACE               | ON  	|   	| ON  | ON  |
+| ENABLE_EXPLICIT_KEYWORD             | ON  	|   	|     |     |
+| visp-sample (cmake)                 |         | yes 	|     |     |
+| visp-sample (pkg-config visp.pc)    |         | yes 	|     |     |
+| visp-sample (pkg-config visp-config)|         | yes 	|     |     |
 
 
 
