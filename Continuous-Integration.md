@@ -72,7 +72,7 @@ The time taken for the CI can be really big, an example with some approximately 
 
 | Debian Package | macos-linux-windows-pixi.yml|ubuntu-sanitizers.yml| ubuntu-dep-apt.yml| ubuntu-isolated.yml | coverage-pixi.yml+<br>valgrind.yml| macos-linux-namespace.yml | ros.yml |
 |---	                               |:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| Ubuntu version                       | all | 22.04<br>latest | 22.04<br>latest | latest | latest | latest | 20.04 noetic<br>22.04 humble<br>24.04 jazzy|
+| Ubuntu version                       | all | latest | 22.04<br>latest | latest | latest | latest | 20.04 noetic<br>22.04 humble<br>24.04 jazzy|
 | c++ standard                         |     |     | 98,11,17| 17    |     |     |
 | doxygen                              | x   |     |     |     |     |     |     |
 | gfortran ?                           |     |     |     |     |     |     |     |
