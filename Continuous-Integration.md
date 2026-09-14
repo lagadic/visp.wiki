@@ -80,8 +80,8 @@ The time taken for the CI can be really big, an example with some approximately 
 | libcblas                             | x   |     |     |     |     |     |     |     |     |
 | libcomedi-dev                        |     |     | x   |     |     |     |     |     |     |
 | libcoin-dev                          | x   |     | x   |     |     |     |     |     |     |
-| libdc1394-dev                        | x   |     |     |     |     |     |     | x   |     |
-| libeigen3-dev                        | x   | x   | x   |     | x   | x   |     | x   |     |
+| libdc1394-dev                        | x   |     |     |     |     |     |     | x   | x   |
+| libeigen3-dev                        | x   | x   | x   |     | x   | x   |     | x   | x   |
 | libfreenect-dev                      |     |     | x   |     |     |     |     |     |     |
 | libgtk-2-dev                         | x   |     |     |     |     |     |     |     |     |
 | libgtk-3-dev ?                       |     |     |     |     |     |     |     | x   |     |
@@ -90,12 +90,12 @@ The time taken for the CI can be really big, an example with some approximately 
 | libglu1-mesa-dev ?                   |     |     |     |     |     |     |     | x   |     |
 | libjpeg-dev                          |     |     | x   |     |     | x   |     |     |     |
 | libjpegturbo-dev                     | x   |     |     |     |     |     |     |     |     |
-| liblapack-dev                        | x   | x   | x   |     | x   | x   |     | x   |     |
+| liblapack-dev                        | x   | x   | x   |     | x   | x   |     | x   | x   |
 | liblapacke ?                         | x   |     |     |     |     |     |     |     |     |
 | libomp-dev                           | x   |     |     | x   |     |     |     |     |     |
 | libogre-dev                          | x   |     | x   |     |     |     |     | src |     |
-| libopenblas-dev                      |     | x   | x   |     | x   |     |     |     |     |
-| libopencv-dev                        | x   | x   | x   |     | x   | x   |     | src |     |
+| libopenblas-dev                      |     | x   | x   |     | x   |     |     |     | x   |
+| libopencv-dev                        | x   | x   | x   |     | x   | x   |     | src | x   |
 | libpcl-dev                           | x   |     | x   |     |     | x   |     | src |     |
 | libpng-dev                           | x   |     | x   |     |     | x   |     |     |     |
 | libpthread-stubs0-dev                |     |     |     |     |     | x   |     |     |     |
@@ -103,21 +103,21 @@ The time taken for the CI can be really big, an example with some approximately 
 | librtde-dev                          |     |     | x   |     |     |     |     | src |     |
 | libssl-dev ?                         |     |     |     |     |     |     |     | src |     |
 | libusb-1.0-0-dev                     |     |     |     |     |     |     |     | x   |     |
-| libv4l-dev                           |     | x   | x   |     | x   | x   |     | x   |     |
-| libx11-dev                           | x   | x   | x   |     | x   | x   |     | x   |     |
+| libv4l-dev                           |     | x   | x   |     | x   | x   |     | x   | x   |
+| libx11-dev                           | x   | x   | x   |     | x   | x   |     | x   | x   |
 | libxml2                              | x   |     |     |     |     |     |     |     |     |
 | libzbar-dev                          | x   |     |     |     | x   | x   |     |     |     |
-| nlohmann-json3-dev                   | x   | x   | x   |     | x   | x   |     | x   |     |
+| nlohmann-json3-dev                   | x   | x   | x   |     | x   | x   |     | x   | x   |
 | pkg-config                           | x   |     |     |     |     |     |     | x   |     |
 | valgrind                             |     |     |     |     | (x) |     |     |     |     |
-| BUILD_DEPRECATED_FUNCTIONS           |     |     |     |     | OFF | OFF |     |     |     |
-| BUILD_DEMOS                          |     | OFF | OFF |     |     |     |     |     |     |
-| BUILD_EXAMPLES                       |     | OFF | OFF |     |     |     |     |     |     |
-| BUILD_JAVA                           |     |     |     | OFF |     |     |     |     |     |
+| BUILD_DEPRECATED_FUNCTIONS           |     |     |     |     | OFF | OFF |     |     | OFF |
+| BUILD_DEMOS                          |     | OFF | OFF |     |     |     |     |     | OFF |
+| BUILD_EXAMPLES                       |     | OFF | OFF |     |     |     |     |     | OFF |
+| BUILD_JAVA                           | OFF |     |     | OFF |     |     |     |     | ON  |
 | BUILD_MODULE_visp_python_bindings    | ON  | OFF | OFF | OFF | ON  | OFF | OFF | OFF | ON  |
-| BUILD_MODULE_visp_rbt                | ON  | OFF | OFF | OFF | ON  | OFF | OFF | OFF |     |
-| BUILD_TESTS                          |     | OFF | OFF |     |     |     |     |     |     |
-| BUILD_TUTORIALS                      |     | OFF | OFF |     |     |     |     |     |     |
+| BUILD_MODULE_visp_rbt                | ON  | OFF | OFF | OFF | ON  | OFF | OFF | OFF | OFF |
+| BUILD_TESTS                          |     | OFF | OFF |     |     |     |     |     | OFF |
+| BUILD_TUTORIALS                      |     | OFF | OFF |     |     |     |     |     | OFF |
 | ENABLE_VISP_NAMESPACE                |     |     |     |     |     | ON  |     |     |     |
 | ENABLE_EXPLICIT_KEYWORD              |     |     |     |     |     | ON  |     |     |     |
 | USE_BLAS/LAPACK                      |     |     |     | OFF |     |     |     |     |     |
