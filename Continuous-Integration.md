@@ -132,7 +132,7 @@ The time taken for the CI can be really big, an example with some approximately 
 | visp_sample (cmake)                  |     |     | x   |     |     |     |     |     |     |
 | visp_sample (pkg-config visp.pc)     |     |     | x   |     |     |     |     |     |     |
 | visp_sample (pkg-config visp-config) |     |     | x   |     |     |     |     |     |     |
-| visp_started (cmake)                 |     | x   | x   |     |     |     |     | x   |     |
+| visp_started (cmake)                 |     |     | x   |     |     |     |     | x   |     |
 
 ### Target: Ubuntu aarch64, riscv64, ppc64le, s390x
 
